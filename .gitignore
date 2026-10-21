@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Lokale Claude Code-instellingen
+.claude/
+
+# Remotion-project: dependencies en renders
+video/node_modules/
+video/out/
