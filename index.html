@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261014c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261021s">
   <link rel="preload" as="image" href="assets/img/hero-woonkamer-2200.webp" imagesrcset="assets/img/hero-woonkamer-1100.webp 1100w, assets/img/hero-woonkamer-2200.webp 2200w" imagesizes="100vw">
   <script>
     document.documentElement.classList.add('js');
@@ -121,8 +121,168 @@
         </ul>
       </div>
     </section>
+
+    <!-- WAAROM: donker blok, tekst links, één foto rechts -->
+    <section class="panel panel-dark story" aria-labelledby="story-titel">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <h2 class="h2" id="story-titel" data-reveal>Waarom MD Stoffering?</h2>
+          <p class="story-lead" data-reveal style="--i:1">Op zoek naar een stijlvolle, moderne vloer? Met een ruime keuze aan vloeren ben je bij ons aan het juiste adres.</p>
+          <p data-reveal style="--i:2">We leggen al jaren tapijt, laminaat en pvc, bekleden trappen en egaliseren de ondervloer. Wil je het plaatje compleet maken? Dan verzorgen we ook je raamdecoratie, voor meer sfeer in de ruimte.</p>
+          <div class="story-cta" data-reveal style="--i:3">
+            <a class="btn btn-solid" href="#contact">Start een project <i class="ph ph-caret-right" aria-hidden="true"></i></a>
+            <a class="story-phone" href="tel:+31620667238"><span class="story-phone-icon" aria-hidden="true"><i class="ph ph-phone"></i></span><span><small>Liever bellen?</small>06 - 20667238</span></a>
+          </div>
+        </div>
+        <figure class="story-img" data-reveal style="--i:1">
+          <img src="assets/img/intro-eettafel-1400.webp?v=2" srcset="assets/img/intro-eettafel-900.webp?v=2 900w, assets/img/intro-eettafel-1400.webp?v=2 1400w" sizes="(min-width: 1024px) 50vw, 100vw" alt="Houten eettafel en bank op een lichte visgraatvloer" width="1400" height="1050" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- EEN GREEP: interactieve lijst, rechts één grote zeshoekfoto die meewisselt -->
+    <section class="panel panel-light greep" aria-labelledby="greep-titel">
+      <div class="wrap greep-grid">
+        <div>
+          <h2 class="h2 greep-title" id="greep-titel" data-reveal>Een greep uit onze mogelijkheden</h2>
+          <ul class="greep-list" data-reveal style="--i:1">
+            <li>
+              <a href="#dienst-pvc" data-greep="0" class="is-active">
+                <span class="greep-thumb" aria-hidden="true"><img src="assets/img/greep-pvc-500.webp" alt="" width="500" height="433" loading="lazy"></span>
+                <span class="greep-name">PVC</span>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                <span class="greep-desc"><span>Sterk, geluiddempend en geschikt voor vloerverwarming. Ook in de badkamer.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#dienst-egaliseren" data-greep="1">
+                <span class="greep-thumb" aria-hidden="true"><img src="assets/img/greep-egaliseren-500.webp" alt="" width="500" height="433" loading="lazy"></span>
+                <span class="greep-name">Egaliseren</span>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                <span class="greep-desc"><span>Een vlakke basis voor je nieuwe vloer. De volgende dag is hij droog.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#dienst-trap" data-greep="2">
+                <span class="greep-thumb" aria-hidden="true"><img src="assets/img/greep-trap-500.webp" alt="" width="500" height="433" loading="lazy"></span>
+                <span class="greep-name">Trapbekleding</span>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                <span class="greep-desc"><span>Je trap bekleed met tapijt of pvc. Open of dicht, klassiek of strak.</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="#dienst-tapijt" data-greep="3">
+                <span class="greep-thumb" aria-hidden="true"><img src="assets/img/greep-tapijt-500.webp" alt="" width="500" height="433" loading="lazy"></span>
+                <span class="greep-name">Tapijt</span>
+                <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                <span class="greep-desc"><span>Zacht, warm en stil. Hoogpolig of laagpolig, in elke woonstijl.</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="greep-stage" data-reveal style="--i:2">
+          <span class="greep-hexbg" aria-hidden="true"></span>
+          <img class="greep-shot is-active" data-greep="0" src="assets/img/greep-pvc-1000.webp" srcset="assets/img/greep-pvc-500.webp 500w, assets/img/greep-pvc-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 1px" alt="Lichte pvc-vloer in visgraatpatroon" width="1000" height="866" loading="lazy">
+          <img class="greep-shot" data-greep="1" src="assets/img/greep-egaliseren-1000.webp" srcset="assets/img/greep-egaliseren-500.webp 500w, assets/img/greep-egaliseren-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 1px" alt="Egale betonnen ondervloer" width="1000" height="866" loading="lazy">
+          <img class="greep-shot" data-greep="2" src="assets/img/greep-trap-1000.webp" srcset="assets/img/greep-trap-500.webp 500w, assets/img/greep-trap-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 1px" alt="Trap bekleed met houtlook treden" width="1000" height="866" loading="lazy">
+          <img class="greep-shot" data-greep="3" src="assets/img/greep-tapijt-1000.webp" srcset="assets/img/greep-tapijt-500.webp 500w, assets/img/greep-tapijt-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 1px" alt="Beige tapijt met een gele poef" width="1000" height="866" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- WAAROM: tekst + voordelen links, foto met groene CTA-tegel rechts -->
+    <section class="panel why" aria-labelledby="waarom-titel">
+      <div class="wrap why-grid">
+        <div class="why-text">
+          <h2 class="h2" id="waarom-titel" data-reveal>Als je kiest voor MD Stoffering</h2>
+          <p class="body-muted" data-reveal style="--i:1">Wij leggen al jaren vloeren, bekleden trappen en egaliseren de ondervloer. Dit krijg je als je met ons werkt.</p>
+          <ol class="why-list">
+            <li data-reveal style="--i:1"><i class="ph ph-check" aria-hidden="true"></i><div><strong>Ruime keuze aan vloeren en raamdecoraties</strong><span>Pvc, laminaat, vinyl, tapijt en raamdecoratie onder één dak.</span></div></li>
+            <li data-reveal style="--i:2"><i class="ph ph-check" aria-hidden="true"></i><div><strong>Persoonlijk advies op maat</strong><span>We kijken met je mee naar de ruimte, het gebruik en je smaak.</span></div></li>
+            <li data-reveal style="--i:3"><i class="ph ph-check" aria-hidden="true"></i><div><strong>Jarenlange ervaring</strong><span>Van egaliseren tot de laatste plint: we kennen het vak.</span></div></li>
+            <li data-reveal style="--i:4"><i class="ph ph-check" aria-hidden="true"></i><div><strong>Oog voor kwaliteit</strong><span>Strak gelegd en netjes afgewerkt, ook op de plekken die je niet direct ziet.</span></div></li>
+            <li data-reveal style="--i:5"><i class="ph ph-check" aria-hidden="true"></i><div><strong>Samenwerking met topmerken</strong><span>Onder andere Gerflor, Vivafloors en Lifestyle by Headlam.</span></div></li>
+          </ol>
+        </div>
+        <div class="why-visual" data-reveal style="--i:2">
+          <figure class="why-img">
+            <img src="assets/img/waarom-gang-1000.webp" srcset="assets/img/waarom-gang-600.webp 600w, assets/img/waarom-gang-1000.webp 1000w" sizes="(min-width: 1024px) 40vw, 100vw" alt="Lange lichte ruimte met een houten vloer en grote ramen" width="1000" height="1250" loading="lazy">
+          </figure>
+          <a class="why-cta" href="#contact">
+            <strong>Benieuwd wat wij voor jou kunnen betekenen?</strong>
+            <span class="label">Contact <i class="ph ph-caret-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MERKEN: kop links, logo-raster rechts -->
+    <section class="panel panel-light brands" aria-labelledby="merken-titel">
+      <div class="wrap brands-grid">
+        <div class="brands-text">
+          <h2 class="h2" id="merken-titel" data-reveal>Wij werken samen met de volgende merken</h2>
+          <p class="body-muted" data-reveal style="--i:1">Bij ons kies je uit de collecties van gevestigde vloerenmerken. Zo weet je zeker dat je vloer lang meegaat.</p>
+        </div>
+        <ul class="logo-marquee" aria-label="Merken" data-reveal style="--i:2">
+          <li class="mq-item" style="--n:0"><span class="mq-tile"><img src="assets/img/logos/Vivafloors.jpg" alt="Vivafloors" width="300" height="140" loading="lazy"></span></li>
+          <li class="mq-item" style="--n:1"><span class="mq-tile"><img src="assets/img/logos/Gelasta.jpg" alt="Gelasta" width="300" height="140" loading="lazy"></span></li>
+          <li class="mq-item" style="--n:2"><span class="mq-tile"><img src="assets/img/logos/Gerflor.jpg" alt="Gerflor" width="300" height="140" loading="lazy"></span></li>
+          <li class="mq-item" style="--n:3"><span class="mq-tile"><img src="assets/img/logos/Lifestyle-by-headlam.jpg" alt="Lifestyle by Headlam" width="300" height="140" loading="lazy"></span></li>
+          <li class="mq-item" style="--n:4"><span class="mq-tile"><img src="assets/img/logos/Tech-floor.jpg" alt="Tech-floor" width="300" height="140" loading="lazy"></span></li>
+          <li class="mq-item" style="--n:5"><span class="mq-tile"><img src="assets/img/logos/TFD.jpg" alt="TFD, The Floor Department" width="300" height="140" loading="lazy"></span></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
-  <script src="assets/js/main.js?v=20261014c" defer></script>
+  <!-- FOOTER: donker, vier kolommen -->
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <img src="assets/img/logo-wit.svg" alt="MD Stoffering" width="80" height="64" loading="lazy">
+        <p>Wij leggen al jaren tapijt, laminaat en pvc, bekleden trappen en egaliseren vloeren. Ook voor raamdecoratie kun je bij ons terecht.</p>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Contact</h2>
+        <ul class="footer-contact">
+          <li><i class="ph ph-map-pin" aria-hidden="true"></i><span>Westeinde 94<br>7671 CE Vriezenveen<small>Uitsluitend op afspraak geopend</small></span></li>
+          <li><i class="ph ph-phone" aria-hidden="true"></i><a href="tel:+31620667238">06 - 20667238</a></li>
+          <li><i class="ph ph-envelope-simple" aria-hidden="true"></i><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Ga direct naar">
+        <h2 class="footer-title">Ga direct naar</h2>
+        <ul class="footer-links">
+          <li><a href="#dienst-vinyl">Vinyl vloeren</a></li>
+          <li><a href="#dienst-tapijt">Tapijt vloeren</a></li>
+          <li><a href="#dienst-laminaat">Laminaat vloeren</a></li>
+          <li><a href="#dienst-pvc">PVC vloeren</a></li>
+          <li><a href="#dienst-egaliseren">Egaliseren van de vloer</a></li>
+          <li><a href="#dienst-trap">Trapbekleding</a></li>
+          <li><a href="#dienst-raamdecoratie">Raamdecoratie</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Volg ons</h2>
+        <ul class="footer-social">
+          <li><a href="#" aria-label="MD Stoffering op Facebook"><i class="ph ph-facebook-logo" aria-hidden="true"></i></a></li>
+          <li><a href="#" aria-label="MD Stoffering op Instagram"><i class="ph ph-instagram-logo" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>&copy; 2026 MD Stoffering</p>
+      <div class="footer-bottom-links">
+        <a href="https://www.mdstoffering.nl/wp-content/uploads/2023/01/Algemene-Voorwaarden.pdf">Algemene voorwaarden</a>
+        <a class="to-top" href="#top">Naar boven <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=20261021q" defer></script>
 </body>
 </html>

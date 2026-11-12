@@ -50,6 +50,18 @@
     new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
   }
 
+  /* Een greep: de dienst onder de muis (of met focus) wordt actief, de foto rechts wisselt mee */
+  const greepLinks = document.querySelectorAll('.greep-list a');
+  const greepShots = document.querySelectorAll('.greep-shot');
+  const setGreep = (n) => {
+    greepLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.greep === n));
+    greepShots.forEach((s) => s.classList.toggle('is-active', s.dataset.greep === n));
+  };
+  greepLinks.forEach((l) => {
+    l.addEventListener('mouseenter', () => setGreep(l.dataset.greep));
+    l.addEventListener('focus', () => setGreep(l.dataset.greep));
+  });
+
   /* Onthullen bij scrollen (IntersectionObserver, geen scroll-listener op window) */
   const items = document.querySelectorAll('[data-reveal]');
   if (reduce || !('IntersectionObserver' in window)) {

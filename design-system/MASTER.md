@@ -40,6 +40,11 @@ Overgenomen van de Albion-referentie (albion-template.webflow.io), op verzoek kl
 ## Opbouw homepage (Albion-stijl, eigen volgorde)
 1. Hero: twee foto's, witte zwevende balk, witte kop + dienstenstrip.
 2. Uitgelicht: eyebrow + kop links, knop rechts, drie staande beelden met categorie, titel en pijl (Albion 'Featured projects'). Geen projectclaims: titels beschrijven de toepassing.
+2a. Waarom MD Stoffering (donker paneel): links kop + witte lead + alinea (tekst oude site) + knop 'Start een project' + 'Liever bellen?'; rechts één foto (eettafel op visgraat) met schuine hoek. Geen tabs of extra foto's (keuze klant).
+2a'. Een greep (licht paneel): grote lijst met PVC, Egaliseren, Trapbekleding, Tapijt; de actieve dienst (hover/focus) krijgt een groen streepje, schuift in en toont een korte beschrijving; rechts één grote zeshoekfoto met groene zeshoek erachter die meewisselt. Mobiel: kleine zeshoek-thumbnails in de lijst, alle beschrijvingen zichtbaar.
+2b. Als je kiest voor MD Stoffering (wit paneel): kop + intro + 5 voordelen met groene vinkjes links, staande foto (gang met houten vloer) rechts met overlappende groene CTA-tegel 'Benieuwd wat wij voor jou kunnen betekenen?' + Contact. Inhoud uit de oude site.
+2c. Merken (licht paneel): kop + korte tekst links, rechts een lopende band over twee banen: boven van rechts naar links, onder van links naar rechts; rechtsonder eruit = na ~3,6 s rechtsboven erin. Elk logo bestaat één keer, dus nooit dubbel in beeld; de enige marquee op de pagina; pauzeert bij hover, logo kleurt op met groene onderlijn. Bij 'minder beweging' een stilstaand raster. Alle zes logo's van de oude site.
+2d. Footer (id="contact"): donker blok, vier kolommen (logo-wit + tekst, contact met groene iconen, 'Ga direct naar'-links met groene onderlijn bij hover, social-knoppen), onderbalk met copyright, algemene voorwaarden (pdf oude site) en 'Naar boven'.
 3. Diensten: raster van 7 fotokaarten + 1 groene CTA-kaart (4 kolommen).
 4. Werkwijze: donker blok (enige donkere sectie), foto links, 3 genummerde stappen rechts.
 5. Fotoband: 3 vierkante foto's.
@@ -48,6 +53,9 @@ Overgenomen van de Albion-referentie (albion-template.webflow.io), op verzoek kl
 8. Footer: donker, 4 kolommen, wit logo (`logo-wit.svg`).
 
 Panelen: witte of lichte blokken met `--frame` ertussen op een iets donkerder paginarand (#E9EBE6). Eyebrow (streepje + label) maximaal 2x per pagina.
+
+## 404-pagina
+- `404.html`: zelfde header/footer, hero-frame met vers gegoten egalisatielaag, kop 'Hier ligt nog geen vloer', omlijnde '404', knop naar homepage + telefoon, strip met snelle links. Alle paden absoluut (`/assets/...`, `/#...`) omdat de pagina op elke URL kan verschijnen. noindex.
 
 ## Componenten
 - Header: witte balk van 68px die over de hero-foto's zweeft (niet sticky). De foto's lopen bijna tot de schermrand (`--frame`), de balk is smaller (`--max` 1200px) zodat de foto's links en rechts uitsteken. Logo links, nav rechts, groen Contact-blok als afsluiter (Albion).
