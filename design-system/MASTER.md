@@ -1,86 +1,84 @@
 # MD Stoffering - ontwerpregels (master)
 
-Gebruik dit bestand als bron voor elke volgende pagina.
+Gebruik dit bestand als bron voor elke volgende pagina. Geldt voor de branch `development` (redesign; op 2026-11-14 omgezet naar de lichte, rechte stijl van het Tiron-voorbeeld). `main` bevat nog het vorige ontwerp (Albion-stijl).
 
 ## Design Read
-Homepage van een lokaal vloerenbedrijf voor huiseigenaren. Industrieel-redactionele stijl (referentie: Epiclay-screenshot) op een Swiss-raster, in de merkkleuren van de oude site.
-Dials (taste-skill): variance 7, motion 5, density 3.
+Homepage van een lokaal vloerenbedrijf voor huiseigenaren. Doel van het redesign: duidelijk anders en rijker dan de oude site, zodat de klant de meerwaarde ziet.
+Inspiratie: de hero van het Tiron-concept (screenshot van de klant, 2026-11-14), niet gekopieerd. Overgenomen als principe: lichte pagina, dunne groene lijnen, rechte hoeken, grote titel in hoofdletters met daarnaast een korte regel met cursieve groene woorden en een omlijnde knop, daaronder een foto over de volle breedte.
+Eigen identiteit: bosgroen + merk-lime, Archivo, het vloerenvak als beeldtaal (visgraat) en het woordmerk "MD Stoffering" als opening (hero) en afsluiting (footer).
+Dials (taste-skill): variance 5, motion 4, density 3.
 
-## Kleur (één accent)
-Alleen licht thema (keuze klant, 2026-10-10). Geen dark mode.
+## Kleur
+| Token | Waarde | Gebruik |
+|---|---|---|
+| --paper | #F3F4EE | pagina-achtergrond, formulierpaneel |
+| --surface | #FFFFFF | invoervelden |
+| --frame | #1D3A2C | bosgroen: de band "Start een project", resultaat van de vloerwijzer, gevulde knoppen, gekozen opties |
+| --green | #2E6A4C | cursieve accentwoorden, kleine titels in de footer, hover (5.8:1 op paper) |
+| --ink | #131B16 | tekst |
+| --muted | #56615A | secundaire tekst (6.1:1 op paper) |
+| --accent | #A7C957 | merk-lime: blokje voor een label, vinkjes, knop en cursief op groen, focusrand. Wisselen met `python3 scripts/kleur.py` |
+| --rule | groen 50% | de dunne lijn onder de header en tussen secties |
 
-| Token | Waarde |
-|---|---|
-| --bg | #F3F4F1 |
-| --surface | #FFFFFF |
-| --ink | #1A1B19 |
-| --muted | #575756 (merkgrijs) |
-| --accent | #95C11F (merkgroen) |
-| --on-accent | #1A1B19 |
-
-Groen nooit als tekstkleur op licht (te weinig contrast). Wel als vlak met donkere tekst.
+Lime nooit als tekstkleur op licht. Alleen licht thema (keuze klant).
 
 ## Typografie
-Overgenomen van de Albion-referentie (albion-template.webflow.io), op verzoek klant 2026-10-10.
-- Eén font: Barlow (Google Fonts) 400/500/600.
-- Koppen: zinsstijl (geen hoofdletters), gewicht 500, tracking -0.02em, line-height 1.0-1.07. Hero ~70px, h2 ~55px.
-- Labels (nav, knoppen, dienstlinks, footer-titels): 14px, 600, HOOFDLETTERS, tracking 0.11em (Albion 1.5px).
-- Body: 17px, line-height 1.65.
-- Kop in hero: max 2 regels op desktop.
-
-## Logo
-- `assets/img/logo.svg`: uitgeknipt logo zonder grijze zeshoek; STOFFERING en streepjes in merkgrijs #575756. Strak bijgesneden viewBox.
-- Origineel met zeshoek: `assets/img/logo-zeshoek-origineel.svg` (niet gebruiken op de site).
+Eén familie: Archivo (variabel: breedte en gewicht, met cursief).
+- Titels (`.hero-title`, `.h2`): 500, hoofdletters, tracking -0.03em, regelhoogte .9, eindigen op een punt ("Diensten.").
+- Korte regel (`.kicker`): 400, breedte 112%, hoofdletters; de woorden die ertoe doen in `<em>` (cursief + groen, op groen lime).
+- Statement en lopende tekst: gewone schrijfwijze, 400. Body 17px.
+- Labels, navigatie, knoppen en links: 13px, 500, hoofdletters, tracking .06-.07em.
 
 ## Vorm
-- Radius 0 overal. Lijnen 1.5px in ink.
-- Schuine hoek (`--cut`) op één hoek van grote beelden en het contactvlak: knipoog naar het zeshoekige logo.
-- Iconen: Phosphor regular.
+- Rechte hoeken overal (geen radius). Knoppen zijn omlijnde rechthoeken; hover vult ze groen.
+- Zijmarge `--edge` (14-32px), ook op grote schermen; `.shell` stopt pas bij 2560px. Foto's lijnen uit met de tekst.
+- Secties (`.sec`) worden gescheiden door één dunne groene lijn, niet door kaarten of vlakken. De enige vlakken: de groene band "Start een project" (volle breedte), het groene resultaat van de vloerwijzer en de visgraattegel bij de diensten.
+- Elke sectie opent met `.sec-head`: grote titel links, korte regel rechts.
+- Tekstbreedte begrenzen met `max-width` in ch/em, niet met een smalle container.
+- Geen verlopen (gradients) over foto's, geen tekst of blokken op foto's.
+- Geen zeshoek (hoort bij de oude site).
 
-## Opbouw homepage (Albion-stijl, eigen volgorde)
-1. Hero: twee foto's, witte zwevende balk, witte kop + dienstenstrip.
-2. Uitgelicht: eyebrow + kop links, knop rechts, drie staande beelden met categorie, titel en pijl (Albion 'Featured projects'). Geen projectclaims: titels beschrijven de toepassing.
-2a. Waarom MD Stoffering (donker paneel): links kop + witte lead + alinea (tekst oude site) + knop 'Start een project' + 'Liever bellen?'; rechts één foto (eettafel op visgraat) met schuine hoek. Geen tabs of extra foto's (keuze klant).
-2a'. Een greep (licht paneel): grote lijst met PVC, Egaliseren, Trapbekleding, Tapijt; de actieve dienst (hover/focus) krijgt een groen streepje, schuift in en toont een korte beschrijving; rechts één grote zeshoekfoto met groene zeshoek erachter die meewisselt. Mobiel: kleine zeshoek-thumbnails in de lijst, alle beschrijvingen zichtbaar.
-2b. Als je kiest voor MD Stoffering (wit paneel): kop + intro + 5 voordelen met groene vinkjes links, staande foto (gang met houten vloer) rechts met overlappende groene CTA-tegel 'Benieuwd wat wij voor jou kunnen betekenen?' + Contact. Inhoud uit de oude site.
-2c. Merken (licht paneel): kop + korte tekst links, rechts een lopende band over twee banen: boven van rechts naar links, onder van links naar rechts; rechtsonder eruit = na ~3,6 s rechtsboven erin. Elk logo bestaat één keer, dus nooit dubbel in beeld; de enige marquee op de pagina; pauzeert bij hover, logo kleurt op met groene onderlijn. Bij 'minder beweging' een stilstaand raster. Alle zes logo's van de oude site.
-2d. Footer (id="contact"): donker blok, vier kolommen (logo-wit + tekst, contact met groene iconen, 'Ga direct naar'-links met groene onderlijn bij hover, social-knoppen), onderbalk met copyright, algemene voorwaarden (pdf oude site) en 'Naar boven'.
-3. Diensten: raster van 7 fotokaarten + 1 groene CTA-kaart (4 kolommen).
-4. Werkwijze: donker blok (enige donkere sectie), foto links, 3 genummerde stappen rechts.
-5. Fotoband: 3 vierkante foto's.
-6. Merken: 6 logo's op lichte tegels.
-7. Contact: foto links, groen paneel rechts met gegevens.
-8. Footer: donker, 4 kolommen, wit logo (`logo-wit.svg`).
+## Rust (keuze klant, 2026-11-13)
+De klant vond eerdere versies te druk: "lastig om te bepalen waar je eerst naar moet kijken". Daarom:
+- Eén blikvanger per sectie: een kop, een foto of een vlak.
+- Foto's blijven schoon; de naam staat eronder.
+- Geen omlijnde pil-labels en geen iconen in gekleurde cirkels. Een label is kleine tekst met een lime blokje (`.eyebrow`), maximaal drie per pagina.
+- Eén knop per scherm; verdere acties zijn tekstlinks met een lijn eronder (`.link`).
+- Liever een sectie samenvoegen of schrappen dan een nieuwe toevoegen.
 
-Panelen: witte of lichte blokken met `--frame` ertussen op een iets donkerder paginarand (#E9EBE6). Eyebrow (streepje + label) maximaal 2x per pagina.
+## Beeldtaal
+- Visgraat: `assets/img/patroon-visgraat.svg` (witte lijnen), in de tegel naar de vloerwijzer en op het groene vlak van de 404-pagina. Verder geen patronen.
+- Logo: `logo.svg` (header), `logo-wit.svg` (laadscherm), `logo-md.svg` (alleen het MD-beeldmerk: favicon en woordmerk in de footer).
+- Merklogo's (jpg met witte achtergrond) staan met `mix-blend-mode: multiply` op de lichte pagina.
 
-## 404-pagina
-- `404.html`: zelfde header/footer, hero-frame met vers gegoten egalisatielaag, kop 'Hier ligt nog geen vloer', omlijnde '404', knop naar homepage + telefoon, strip met snelle links. Alle paden absoluut (`/assets/...`, `/#...`) omdat de pagina op elke URL kan verschijnen. noindex.
-
-## Componenten
-- Header: witte balk van 68px die over de hero-foto's zweeft (niet sticky). De foto's lopen bijna tot de schermrand (`--frame`), de balk is smaller (`--max` 1200px) zodat de foto's links en rechts uitsteken. Logo links, nav rechts, groen Contact-blok als afsluiter (Albion).
-- Hero-tekst en dienstenstrip lijnen uit met de linkerrand van de balk (`--bar-inset`). Geen 'Start een project'-knop in de hero.
-- Hero: foto's met donkere waas, witte kop en intro linksonder op de hoofdfoto, lichte Ken Burns-zoom bij laden.
-- Dienstenstrip in wit over de onderkant van de hero-foto's: label + pijl + onderlijn (Albion).
-- Omrande labels (tags-line) in de intro, zoals in de Epiclay-referentie.
-- Ronde draaiende badge met tekst "Start een project".
-- Horizontale rail voor de 7 diensten met vorige/volgende-knoppen.
+## Opbouw homepage
+1. Header: logo, 5 tekstlinks in hoofdletters (Diensten, Vloerwijzer, Over ons, Vragen, Contact), rechts "Bel 06 - 20667238" als onderstreepte link; dunne lijn eronder. Sticky. Mobiel (<1140px): omlijnde menuknop, paneel met de links onder elkaar en de knop "Start een project".
+2. Hero: op één rij de titel "MD Stoffering.", de regel "Samen *maken* we jouw vloer *af.*" en de omlijnde knop "Start een project"; daaronder de foto van de woonkamer over de volle breedte tot onderaan het scherm. Onder 1140px staat de titel op een eigen regel, onder 720px alles onder elkaar.
+3. Over ons (#over): label, statement met cursieve woorden en de vijf punten van de oude site; foto van de bedrijfsbus ernaast.
+4. Merken: strook tussen twee lijnen met label en 6 logo's in grijstinten.
+5. Diensten (#diensten): 7 foto's met de naam en een pijl eronder + een groene visgraattegel naar de vloerwijzer. Ankers #dienst-*.
+6. Uitgelicht: PVC en Trapbekleding naast elkaar; foto boven, kop, twee zinnen en een tekstlink onder.
+7. Vloerwijzer (#vloerwijzer): keuzes (omlijnde vakjes) links, foto + groen resultaat met lime knop rechts. Scores en redenen in main.js, afkomstig uit de oude site.
+8. Vragen (#vragen): telefoonregel links, vijf regels met lijnen (`<details name="faq">`) rechts.
+9. Start een project (groene band, #start): contact links, formulier met dienst-vakjes in een licht paneel rechts. Verstuurt nu via mailto (geen backend); `data-start` vinkt de dienst alvast aan.
+10. Footer (#contact): tagline, contact, adres, diensten, socials, groot woordmerk (MD-beeldmerk + "STOFFERING" in Archivo).
 
 ## Copy (stop-slop)
-- Eén CTA-label voor offerte/contact: "Start een project".
+- Eén CTA-label: "Start een project" (naar #start).
 - Geen em-dashes, geen versterkende bijwoorden, actieve zinnen, "je" als aanspreekvorm.
-- Alleen feiten die op de oude site staan (merken, diensten, openingsinfo).
+- Alleen feiten van de oude site. Geen verzonnen cijfers of projecten; de meeste foto's zijn sfeerbeelden van leveranciers.
 
 ## Beweging
-- Hero: gestaffelde entree. Secties: onthullen via IntersectionObserver.
-- Hover: beeldzoom, pijl verschuift, vlakken kleuren groen.
+- Laadscherm (groen, logo + lime lijn), hero-entree, header zakt in beeld (fill backwards, zodat er geen transform achterblijft).
+- Onthullen via IntersectionObserver. Hover: foto zoomt licht, tekst en pijl kleuren groen.
 - Alles uit bij prefers-reduced-motion.
 
-## Video (Remotion)
-- Map `video/` is een Remotion-project. Compositie `Hero` (1600x1000, 30 fps, 17 s): vier foto's met langzame zoom en overvloeiers, het einde vloeit terug naar foto 1 zodat de clip naadloos loopt.
-- Renderen: `cd video && npx remotion render Hero ../assets/video/hero.mp4 --codec=h264 --crf=27 --muted` (gebruikt de geïnstalleerde Chrome, zie remotion.config.ts). Preview: `npx remotion studio`.
-- Staat op dit moment NIET op de site (klant, 2026-10-14): de hero toont vast `hero-woonkamer` (visgraatvloer, open haard, gele fauteuil; bron MD_Stoffering-Vinyl-03.jpg). De render `assets/video/hero.mp4` blijft beschikbaar.
-- Header komt bij het laden van boven in beeld (keyframe `drop`, 0,55 s na de foto's).
+## 404-pagina
+`404.html`: zelfde header/footer en dezelfde hero-rij ("404." + "Hier ligt nog *geen vloer.*" + knop naar de homepage), met een groen visgraatvlak in plaats van de foto. Absolute paden. noindex.
+`index.html` en `404.html` delen header en footer; pas ze in beide aan.
 
-## Beeld
-Foto's komen uit de WordPress-mediabibliotheek van mdstoffering.nl (assets/img), als WebP in twee breedtes met srcset.
+## Video (Remotion)
+Map `video/` bevat een Remotion-project met compositie `Hero`. Staat niet op de site (keuze klant). Render: `assets/video/hero.mp4`.
+
+## Lokaal draaien
+`python3 scripts/serve.py 4175` (development) en `python3 scripts/serve.py 4174 ../md-stoffering-main` (main-worktree). De server stuurt no-store en toont 404.html.
