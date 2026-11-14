@@ -257,7 +257,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .faq-side { display: grid; gap: clamp(14px, 1.4vw, 20px); position: sticky; top: calc(var(--header-h) + 24px); }
 .faq-list { display: grid; gap: 8px; }
 .faq-list details { background: var(--surface); border-radius: var(--r); transition: box-shadow .3s var(--ease); }
-.faq-list details:hover, .faq-list details[open] { box-shadow: var(--shade); }
+.faq-list details:hover, .faq-list details[open]:not(.is-closing) { box-shadow: var(--shade); }
 .faq-list summary {
   display: flex; align-items: center; justify-content: space-between; gap: 24px; cursor: pointer; list-style: none;
   min-height: 72px; padding: 18px clamp(18px, 2vw, 28px);
@@ -266,8 +266,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-list summary i { flex: none; font-size: 1.25rem; color: var(--green); transition: rotate .35s var(--ease); }
 .faq-list summary:hover { color: var(--green); }
-.faq-list details[open] summary i { rotate: 45deg; }
-.faq-list details p { padding: 0 clamp(18px, 2vw, 28px) 22px; margin-top: -4px; color: var(--muted); max-width: 62ch; }
+.faq-list details[open]:not(.is-closing) summary i { rotate: 45deg; }
+/* Het antwoord schuift open en dicht (hoogte en doorzichtigheid via main.js) */
+.faq-answer { overflow: hidden; }
+.faq-list details p { padding: 0 clamp(18px, 2vw, 28px) 22px; color: var(--muted); max-width: 62ch; }
 
 /* ---------- Contact: groene band; kop en gegevens links, formulier rechts ---------- */
 .band {
@@ -322,7 +324,13 @@ button, input, textarea { font: inherit; color: inherit; }
 .form-status:empty { display: none; }
 
 /* ---------- Footer ---------- */
-.site-footer { position: relative; padding: clamp(44px, 5vw, 88px) var(--edge) clamp(20px, 2.2vw, 36px); overflow: hidden; }
+/* De footer is een eigen witte kaart met afstand tot de groene contactkaart, zodat je ziet waar hij begint */
+.site-footer {
+  position: relative; overflow: hidden; container-type: inline-size;
+  margin: clamp(48px, 6vw, 104px) var(--edge) var(--edge);
+  padding: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 56px) clamp(16px, 2vw, 28px);
+  background: var(--surface); border-radius: var(--r-lg);
+}
 .footer-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 2fr) minmax(0, 2fr); gap: 40px; }
 .footer-tagline { font-weight: 400; font-size: clamp(1.6rem, 2.7vw, 3rem); letter-spacing: -0.025em; line-height: 1.1; max-width: 15em; color: var(--frame); }
 .footer-title { margin: 0 0 10px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
@@ -334,8 +342,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .footer-bottom div { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .footer-bottom a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .wordmark { display: flex; align-items: baseline; gap: clamp(8px, 1.6vw, 40px); margin-top: clamp(20px, 3vw, 44px); color: var(--frame); }
-.wordmark img { flex: none; width: auto; height: clamp(28px, 9.15vw, 234px); }
-.wordmark span { font-weight: 500; text-transform: uppercase; font-size: clamp(2.4rem, 13.25vw, 21.2rem); line-height: .74; letter-spacing: -0.03em; white-space: nowrap; font-variant-ligatures: none; }
+.wordmark img { flex: none; width: auto; height: clamp(26px, 9.4cqw, 234px); }
+.wordmark span { font-weight: 500; text-transform: uppercase; font-size: clamp(2.2rem, 13.6cqw, 21.2rem); line-height: .74; letter-spacing: -0.03em; white-space: nowrap; font-variant-ligatures: none; }
 
 /* ---------- 404: hetzelfde kader als de hero, met visgraat in plaats van een foto ---------- */
 .nf-panel { justify-content: flex-start; }

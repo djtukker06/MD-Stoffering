@@ -83,6 +83,43 @@
     track.parentElement.classList.add('is-moving');
   }
 
+  /* Veelgestelde vragen: antwoord schuift soepel open en dicht; er staat er steeds één open.
+     Zonder JS doet <details name="faq"> hetzelfde, maar dan zonder animatie. */
+  const faqItems = [...document.querySelectorAll('.faq-list details')];
+  if (faqItems.length && !reduce) {
+    const DUR = 420;
+    const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const running = new Map();
+    const animate = (d, open) => {
+      const body = d.querySelector('.faq-answer');
+      // Eerst meten: een lopende animatie stopt dan op de plek waar hij is. Een dichte vraag start op 0
+      // (Chrome geeft bij een gesloten <details> anders de volle hoogte terug).
+      const from = d.open ? body.getBoundingClientRect().height : 0;
+      running.get(d)?.cancel();
+      if (open) d.open = true;
+      d.classList.toggle('is-closing', !open);
+      const to = open ? body.scrollHeight : 0;
+      const anim = body.animate(
+        [{ height: from + 'px', opacity: open ? 0 : 1 }, { height: to + 'px', opacity: open ? 1 : 0 }],
+        { duration: DUR, easing: EASE }
+      );
+      running.set(d, anim);
+      anim.onfinish = () => {
+        running.delete(d);
+        if (!open) { d.open = false; d.classList.remove('is-closing'); }
+      };
+    };
+    faqItems.forEach((d) => {
+      d.removeAttribute('name'); // de browser zou andere vragen anders direct (zonder animatie) sluiten
+      d.querySelector('summary').addEventListener('click', (e) => {
+        e.preventDefault();
+        const opening = !d.open || d.classList.contains('is-closing');
+        if (opening) faqItems.forEach((o) => { if (o !== d && o.open && !o.classList.contains('is-closing')) animate(o, false); });
+        animate(d, opening);
+      });
+    });
+  }
+
   /* Start een project: knoppen met data-start vinken de juiste dienst alvast aan */
   const starter = document.querySelector('[data-starter]');
   if (starter) {
