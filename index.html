@@ -10,27 +10,17 @@
   <link rel="icon" href="assets/img/logo-md.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261114h1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261114o1">
   <link rel="preload" as="image" href="assets/img/hero-woonkamer-2200.webp" imagesrcset="assets/img/hero-woonkamer-1100.webp 1100w, assets/img/hero-woonkamer-2200.webp 2200w" imagesizes="100vw">
-  <script>
-    document.documentElement.classList.add('js');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('is-loading');
-  </script>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <!-- Laadscherm -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <img src="assets/img/logo-wit.svg" alt="" width="120" height="97">
-      <span class="loader-bar"><span></span></span>
-    </div>
-  </div>
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
 
   <div class="shell">
-  <!-- HEADER: logo links; rechts genummerde links, een scheidingslijn en het telefoonnummer -->
+  <!-- HEADER: logo links; rechts genummerde links (volgorde van de pagina), een scheidingslijn en het telefoonnummer -->
   <div class="header-sentinel" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="MD Stoffering, naar boven">
@@ -38,15 +28,15 @@
     </a>
     <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
       <ul>
-          <li><a href="#over">Over ons<sup aria-hidden="true">01</sup></a></li>
-          <li><a href="#diensten">Diensten<sup aria-hidden="true">02</sup></a></li>
-          <li><a href="#vloerwijzer">Vloerwijzer<sup aria-hidden="true">03</sup></a></li>
+          <li><a href="#diensten">Diensten<sup aria-hidden="true">01</sup></a></li>
+          <li><a href="#vloerwijzer">Vloerwijzer<sup aria-hidden="true">02</sup></a></li>
+          <li><a href="#over">Over ons<sup aria-hidden="true">03</sup></a></li>
           <li><a href="#vragen">Vragen<sup aria-hidden="true">04</sup></a></li>
           <li><a href="#start">Contact<sup aria-hidden="true">05</sup></a></li>
       </ul>
       <a class="btn btn-solid nav-cta" href="#start">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </nav>
-    <a class="header-tel" href="tel:+31620667238"><span class="sr-only">Bel </span>06 - 20667238</a>
+    <a class="header-tel" href="tel:+31620667238"><i class="ph ph-phone" aria-hidden="true"></i><span class="sr-only">Bel </span><span class="tel-num">06 - 20667238</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hoofdmenu">
       <span class="sr-only">Menu</span>
       <i class="ph ph-list" aria-hidden="true"></i>
@@ -100,42 +90,11 @@
       </div>
     </section>
 
-    <!-- 01 OVER ONS: statement en vijf punten, een foto ernaast -->
-    <section class="sec about" id="over" aria-labelledby="over-titel">
-      <div class="about-text" data-reveal>
-        <p class="label"><span>01</span>Over ons</p>
-        <h2 class="statement" id="over-titel">Wij leggen al jaren vloeren, bekleden trappen en egaliseren de ondervloer. Met raamdecoratie maken we je huis af.</h2>
-        <ul class="points">
-          <li>Ruime keuze aan vloeren en raamdecoraties</li>
-          <li>Persoonlijk advies op maat</li>
-          <li>Jarenlange ervaring</li>
-          <li>Oog voor kwaliteit</li>
-          <li>Samenwerking met veel topmerken</li>
-        </ul>
-      </div>
-      <figure class="about-img" data-reveal style="--i:1">
-        <img src="assets/img/contact-bus-1200.webp" srcset="assets/img/contact-bus-800.webp 800w, assets/img/contact-bus-1200.webp 1200w" sizes="(min-width: 1024px) 33vw, 100vw" alt="De bedrijfsbus van MD Stoffering" width="1200" height="900" loading="lazy">
-      </figure>
-    </section>
-
-    <!-- MERKEN: rustige strook met logo's -->
-    <section class="sec brands" aria-labelledby="merken-titel" data-reveal>
-      <h2 class="label" id="merken-titel">Wij werken samen met deze merken</h2>
-      <ul class="logo-row">
-          <li><img src="assets/img/logos/Vivafloors.jpg" alt="Vivafloors" width="300" height="140" loading="lazy"></li>
-          <li><img src="assets/img/logos/Gelasta.jpg" alt="Gelasta" width="300" height="140" loading="lazy"></li>
-          <li><img src="assets/img/logos/Gerflor.jpg" alt="Gerflor" width="300" height="140" loading="lazy"></li>
-          <li><img src="assets/img/logos/Lifestyle-by-headlam.jpg" alt="Lifestyle by Headlam" width="300" height="140" loading="lazy"></li>
-          <li><img src="assets/img/logos/Tech-floor.jpg" alt="Tech-floor" width="300" height="140" loading="lazy"></li>
-          <li><img src="assets/img/logos/TFD.jpg" alt="TFD, The Floor Department" width="300" height="140" loading="lazy"></li>
-      </ul>
-    </section>
-
-    <!-- 02 DIENSTEN: zeven witte kaarten (zelfde vorm als de kaart in de hero) + tegel naar de vloerwijzer -->
+    <!-- 01 DIENSTEN: wat we doen, direct na de hero. Een kaart opent het formulier met de dienst al aangevinkt. -->
     <section class="sec" id="diensten" aria-labelledby="diensten-titel">
       <div class="sec-head" data-reveal>
         <div>
-          <p class="label"><span>02</span>Diensten</p>
+          <p class="label"><span>01</span>Diensten</p>
           <h2 class="h2" id="diensten-titel">Van ondervloer tot raam</h2>
         </div>
         <p class="sec-intro">Kies een dienst. We zetten hem alvast in je aanvraag.</p>
@@ -213,36 +172,11 @@
       </ul>
     </section>
 
-    <!-- UITGELICHT: twee foto's naast elkaar, tekst eronder -->
-    <section class="sec featured" aria-labelledby="uitgelicht-titel">
-      <div class="sec-head" data-reveal>
-        <h2 class="h2" id="uitgelicht-titel">Vloeren en trappen die het huis afmaken</h2>
-      </div>
-      <div class="features">
-        <article class="feature" data-reveal>
-          <figure class="feature-img"><img src="assets/img/feature-pvc-1400.webp" srcset="assets/img/feature-pvc-800.webp 800w, assets/img/feature-pvc-1400.webp 1400w" sizes="(min-width: 720px) 50vw, 100vw" alt="Strak interieur met een grijze pvc-vloer in betonlook en zwarte stoelen" width="1400" height="1120" loading="lazy"></figure>
-          <div class="feature-body">
-            <h3 class="h3">Pvc-vloer in betonlook of houtlook</h3>
-            <p class="muted">Het onderhoudsgemak van kunststof met de uitstraling van hout of steen. Geschikt voor elke ruimte, ook de badkamer, en voor vloerverwarming.</p>
-            <a class="link" href="#start" data-start="PVC">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </article>
-        <article class="feature" data-reveal style="--i:1">
-          <figure class="feature-img"><img src="assets/img/feature-trap-1250.webp" srcset="assets/img/feature-trap-800.webp 800w, assets/img/feature-trap-1250.webp 1250w" sizes="(min-width: 720px) 50vw, 100vw" alt="Witte trap bekleed met antraciet tapijt" width="1250" height="1000" loading="lazy"></figure>
-          <div class="feature-body">
-            <h3 class="h3">Je trap bekleed met tapijt of pvc</h3>
-            <p class="muted">Een trap wordt veel gebruikt. Hij moet er mooi uitzien, en veilig en duurzaam zijn. Wij bekleden open en dichte trappen.</p>
-            <a class="link" href="#start" data-start="Trapbekleding">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 03 VLOERWIJZER: keuzes links, foto en groen resultaat rechts -->
+    <!-- 02 VLOERWIJZER: hulp bij kiezen; keuzes links, foto en groen resultaat rechts -->
     <section class="sec" id="vloerwijzer" aria-labelledby="wijzer-titel">
       <div class="sec-head" data-reveal>
         <div>
-          <p class="label"><span>03</span>Vloerwijzer</p>
+          <p class="label"><span>02</span>Vloerwijzer</p>
           <h2 class="h2" id="wijzer-titel">Welke vloer past bij jou?</h2>
         </div>
         <p class="sec-intro">Kies je ruimte en wat je belangrijk vindt. Je ziet direct welke vloer daarbij past.</p>
@@ -287,6 +221,35 @@
       </div>
     </section>
 
+    <!-- 03 OVER ONS: waarom MD Stoffering, met de merken als bewijs eronder -->
+    <section class="sec about" id="over" aria-labelledby="over-titel">
+      <div class="about-text" data-reveal>
+        <p class="label"><span>03</span>Over ons</p>
+        <h2 class="statement" id="over-titel">Wij leggen al jaren vloeren, bekleden trappen en egaliseren de ondervloer. Met raamdecoratie maken we je huis af.</h2>
+        <ul class="points">
+          <li>Ruime keuze aan vloeren en raamdecoraties</li>
+          <li>Persoonlijk advies op maat</li>
+          <li>Jarenlange ervaring</li>
+          <li>Oog voor kwaliteit</li>
+          <li>Samenwerking met veel topmerken</li>
+        </ul>
+      </div>
+      <figure class="about-img" data-reveal style="--i:1">
+        <img src="assets/img/contact-bus-1200.webp" srcset="assets/img/contact-bus-800.webp 800w, assets/img/contact-bus-1200.webp 1200w" sizes="(min-width: 1024px) 33vw, 100vw" alt="De bedrijfsbus van MD Stoffering" width="1200" height="900" loading="lazy">
+      </figure>
+      <div class="brands" data-reveal>
+        <h3 class="label" id="merken-titel">Wij werken samen met deze merken</h3>
+        <ul class="logo-row" aria-labelledby="merken-titel">
+            <li><img src="assets/img/logos/Vivafloors.jpg" alt="Vivafloors" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Gelasta.jpg" alt="Gelasta" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Gerflor.jpg" alt="Gerflor" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Lifestyle-by-headlam.jpg" alt="Lifestyle by Headlam" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Tech-floor.jpg" alt="Tech-floor" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/TFD.jpg" alt="TFD, The Floor Department" width="300" height="140" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 04 VEELGESTELDE VRAGEN: telefoonregel links, vijf vragen met lijnen rechts -->
     <section class="sec faq" id="vragen" aria-labelledby="faq-titel">
       <div class="sec-head" data-reveal>
@@ -324,7 +287,7 @@
       </div>
     </section>
 
-    <!-- 05 CONTACT / START EEN PROJECT: groen paneel in hetzelfde afgeronde kader als de hero -->
+    <!-- 05 CONTACT: alle contactgegevens en het formulier op één plek, in het afgeronde kader van de hero -->
     <section class="band" id="start" aria-labelledby="start-titel">
       <div class="sec-head" data-reveal>
         <div>
@@ -335,9 +298,10 @@
       </div>
       <div class="split starter">
         <div class="split-text" data-reveal>
-          <ul class="starter-contact split-foot">
+          <ul class="starter-contact">
             <li><a href="tel:+31620667238">06 - 20667238</a><small>Werkdagen van 09:00 tot 17:00 uur</small></li>
             <li><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
+            <li><address>Westeinde 94<br>7671 CE Vriezenveen</address><small>Uitsluitend op afspraak geopend</small></li>
           </ul>
         </div>
         <form class="card starter-form" data-starter novalidate data-reveal style="--i:1">
@@ -380,27 +344,16 @@
     </section>
   </main>
 
-  <!-- FOOTER: contact, adres, diensten en groot woordmerk -->
+  <!-- FOOTER: tagline met contactregel, diensten, socials en groot woordmerk -->
   <footer class="site-footer" id="contact">
     <div class="footer-top">
       <div class="footer-lead">
         <p class="footer-tagline">Vloeren, trappen en raamdecoratie uit Vriezenveen.</p>
-        <div class="footer-cols">
-          <div>
-            <h2 class="footer-title">Contact</h2>
-            <ul>
-              <li><a href="tel:+31620667238">06 - 20667238</a></li>
-              <li><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
-            </ul>
-          </div>
-          <div>
-            <h2 class="footer-title">Adres</h2>
-            <ul>
-              <li>Westeinde 94<br>7671 CE Vriezenveen</li>
-              <li class="muted">Uitsluitend op afspraak geopend</li>
-            </ul>
-          </div>
-        </div>
+        <ul class="footer-contact">
+          <li><a href="tel:+31620667238">06 - 20667238</a></li>
+          <li><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
+          <li>Westeinde 94, Vriezenveen</li>
+        </ul>
       </div>
       <nav aria-label="Diensten">
         <h2 class="footer-title">Diensten</h2>
@@ -417,8 +370,8 @@
       <div>
         <h2 class="footer-title">Volg ons</h2>
         <ul>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Instagram</a></li>
+          <li><a href="https://www.facebook.com/MDStoffering" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/mdstoffering/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
@@ -436,6 +389,6 @@
   </footer>
   </div>
 
-  <script src="assets/js/main.js?v=20261114h1" defer></script>
+  <script src="assets/js/main.js?v=20261114o1" defer></script>
 </body>
 </html>

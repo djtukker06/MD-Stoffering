@@ -7,7 +7,7 @@ Homepage van een lokaal vloerenbedrijf voor huiseigenaren. Doel van het redesign
 Inspiratie: de hero van Northwest Flooring (Framer-template 'Flooring Company', nwflooring.framer.website), gekozen door de ontwerper op 2026-11-14 uit het inspiratieonderzoek. Overgenomen als principe, niet als kopie: één grote foto in een afgerond kader dat bijna het hele scherm vult, linksonder een klein gespatieerd label, een grote kop in gewone schrijfwijze, twee regels tekst en één gevulde knop; rechtsonder een witte kaart met een materiaalfoto die wisselt. Header met genummerde links en het telefoonnummer.
 De rest van de site sluit daarop aan: dezelfde koppen, labels met het nummer uit het menu, dezelfde afgeronde hoeken, de witte kaart uit de hero als vorm voor de diensten, en de groene band in hetzelfde kader als de hero.
 Niet overgenomen uit het template: omlijnde pil-labels, gecentreerde koppen, tekst op foto's buiten de hero, fotokaarten met verloop.
-Eigen identiteit: bosgroen + merk-lime, Archivo, visgraat in de vloerwijzer-tegel en op de 404, het woordmerk "MD Stoffering" in de footer.
+Eigen identiteit: bosgroen + merk-lime, Onest, visgraat in de vloerwijzer-tegel en op de 404, het woordmerk "MD Stoffering" in de footer.
 Dials (taste-skill): variance 5, motion 4, density 3.
 
 ## Kleur
@@ -25,7 +25,7 @@ Dials (taste-skill): variance 5, motion 4, density 3.
 Lime nooit als tekstkleur op licht. Alleen licht thema (keuze klant).
 
 ## Typografie
-Eén familie: Archivo (variabel).
+Eén familie: Onest (variabel, 300-600), het font van het Northwest-voorbeeld. Gekozen op 2026-11-14 na vergelijking met Archivo, Figtree en Albert Sans in de hero: iets ronder en zachter dan Archivo.
 - Koppen (`.hero-title`, `.h2`, `.statement`, `.wijzer-name`): 400, gewone schrijfwijze, tracking -0.03em, regelhoogte 1-1.1, zonder punt aan het eind. Hero ~108px, h2 ~80px op 1440px breed.
 - Label (`.label`, `.hero-kicker`): 12px, 500, HOOFDLETTERS, tracking .26-.32em; bij genummerde secties het nummer uit het menu ervoor in groen (`<span>02</span>Diensten`).
 - Korte tekst naast een kop (`.sec-intro`): gewone schrijfwijze, ~18px, muted.
@@ -50,20 +50,22 @@ De klant vond eerdere versies te druk: "lastig om te bepalen waar je eerst naar 
 
 ## Beeldtaal
 - Visgraat: `assets/img/patroon-visgraat.svg` (witte lijnen), in de tegel naar de vloerwijzer en op het groene vlak van de 404-pagina. Verder geen patronen.
-- Logo: `logo.svg` (header), `logo-wit.svg` (laadscherm), `logo-md.svg` (alleen het MD-beeldmerk: favicon en woordmerk in de footer).
+- Logo: `logo.svg` (header), `logo-wit.svg` (wit, nu niet in gebruik), `logo-md.svg` (alleen het MD-beeldmerk: favicon en woordmerk in de footer).
 - Merklogo's (jpg met witte achtergrond) staan met `mix-blend-mode: multiply` op de lichte pagina.
 
+## Paginaverloop (2026-11-14)
+De bezoeker leest van boven naar beneden: wat doen jullie (diensten) > welke past bij mij (vloerwijzer) > waarom jullie (over ons + merken) > mijn vraag (vragen) > contact. Elke sectie heeft één taak; het nummer in het label is ook het nummer in het menu, en de menulink van de sectie waarin je bent krijgt een lijn.
+Geschrapt omdat het dubbel was of vertraagde: het laadscherm, de sectie Uitgelicht (PVC en trap stonden al bij diensten en in de herokaart), de losse merkenstrook (nu onderdeel van Over ons), de contact- en adreskolommen in de footer (staan in de contactsectie erboven) en de lege social-links.
+
 ## Opbouw homepage
-1. Header (76px, sticky): logo links; rechts vijf links in gewone schrijfwijze met klein nummer erboven (Over ons 01, Diensten 02, Vloerwijzer 03, Vragen 04, Contact 05, in de volgorde van de pagina), een verticale lijn en het telefoonnummer. Lijn onder de header pas na scrollen. Mobiel (<1140px): telefoon + menuknop; paneel met de links (nummer rechts) en de knop "Start een project". Onder 400px alleen de menuknop.
+1. Header (76px, sticky): logo links; rechts vijf links in gewone schrijfwijze met klein nummer erboven (Diensten 01, Vloerwijzer 02, Over ons 03, Vragen 04, Contact 05, in de volgorde van de pagina), een verticale lijn en het telefoonnummer. Lijn onder de header pas na scrollen; de link van de actieve sectie houdt zijn lijn. Mobiel (<1140px): telefoon + menuknop; paneel met de links (nummer rechts) en de knop "Start een project". Onder 400px wordt het telefoonnummer een icoonknop naast het menu, zodat bellen altijd één tik is.
 2. Hero: kader met `hero-woonkamer` (visgraat, open haard, gele fauteuil) tot onderaan het scherm. Linksonder: label "MD Stoffering · Vriezenveen", kop "Samen maken we jouw vloer af", één zin met de diensten, knop "Start een project". Rechtsonder de witte kaart met PVC in visgraat, Trapbekleding en Tapijt (wisselt elke 5 s, bolletjes om te kiezen, pauzeert bij aanwijzen/focus, staat stil bij minder beweging; links naar #dienst-*). Onder 760px verdwijnt de kaart.
-3. 01 Over ons (#over): label, statement en de vijf punten van de oude site; foto van de bedrijfsbus ernaast.
-4. Merken: strook tussen twee lijnen met label en 6 logo's in grijstinten.
-5. 02 Diensten (#diensten): kop "Van ondervloer tot raam", 7 witte kaarten met foto, naam en één regel + een groene visgraattegel naar de vloerwijzer. Ankers #dienst-*.
-6. Uitgelicht (zonder label): kop "Vloeren en trappen die het huis afmaken"; PVC en Trapbekleding naast elkaar, foto boven, kop, twee zinnen en een tekstlink.
-7. 03 Vloerwijzer (#vloerwijzer): kop "Welke vloer past bij jou?" met de uitleg rechts; keuzes links, foto + groen resultaat met lime knop rechts. Scores en redenen in main.js, afkomstig uit de oude site.
-8. 04 Vragen (#vragen): telefoonregel links, vijf regels met lijnen (`<details name="faq">`) rechts.
-9. 05 Contact / Start een project (#start): groene band in een afgerond kader; contact links, formulier met dienst-vakjes in een licht paneel rechts. Verstuurt nu via mailto (geen backend); `data-start` vinkt de dienst alvast aan.
-10. Footer (#contact): tagline, contact, adres, diensten, socials, groot woordmerk (MD-beeldmerk + "STOFFERING" in Archivo).
+3. 01 Diensten (#diensten): kop "Van ondervloer tot raam", 7 witte kaarten met foto, naam en één regel + een groene visgraattegel naar de vloerwijzer. Een kaart opent het formulier met die dienst aangevinkt. Ankers #dienst-*.
+4. 02 Vloerwijzer (#vloerwijzer): kop "Welke vloer past bij jou?" met de uitleg rechts; keuzes links, foto + groen resultaat met lime knop rechts. Scores en redenen in main.js, afkomstig uit de oude site.
+5. 03 Over ons (#over): label, statement en de vijf punten van de oude site, foto van de bedrijfsbus ernaast; als laatste rij de 6 merklogo's in grijstinten (bewijs bij "samenwerking met veel topmerken").
+6. 04 Vragen (#vragen): telefoonregel links, vijf regels met lijnen (`<details name="faq">`) rechts.
+7. 05 Contact / Start een project (#start): groene band in een afgerond kader; links telefoon (met werktijden), e-mail en adres (uitsluitend op afspraak), rechts het formulier met dienst-vakjes in een licht paneel. Verstuurt nu via mailto (geen backend); `data-start` vinkt de dienst alvast aan.
+8. Footer (#contact): tagline met één contactregel (telefoon, e-mail, adres), diensten, Facebook en Instagram (adressen van de oude site), groot woordmerk (MD-beeldmerk + "STOFFERING").
 
 ## Copy (stop-slop)
 - Eén CTA-label: "Start een project" (naar #start).
@@ -71,8 +73,8 @@ De klant vond eerdere versies te druk: "lastig om te bepalen waar je eerst naar 
 - Alleen feiten van de oude site. Geen verzonnen cijfers of projecten; de meeste foto's zijn sfeerbeelden van leveranciers. De regels onder de dienstkaarten komen uit de dienstteksten, de veelgestelde vragen en de vloerwijzer.
 
 ## Beweging
-- Laadscherm (groen, logo + lime lijn), daarna zoomt de herofoto in het kader en komt de tekst gestaffeld omhoog; de kaart als laatste. Header zakt in beeld (fill backwards).
-- Onthullen via IntersectionObserver. Hover: foto zoomt licht, kaart krijgt schaduw, tekst en pijl kleuren groen, navigatielink krijgt een lijn.
+- Geen laadscherm meer (2026-11-14): de herofoto zoomt direct in het kader en de tekst komt gestaffeld omhoog; de kaart als laatste. Header zakt in beeld (fill backwards).
+- Onthullen via IntersectionObserver, kort en klein (14px, 0,6 s), zodat snel scrollen niet op lege plekken uitkomt. Hover: foto zoomt licht, kaart krijgt schaduw, tekst en pijl kleuren groen, navigatielink krijgt een lijn.
 - Alles uit bij prefers-reduced-motion (ook het wisselen van de herokaart).
 
 ## 404-pagina

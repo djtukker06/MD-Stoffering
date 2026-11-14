@@ -1,29 +1,6 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Laadscherm: minimaal ~1 s tonen, dan omhoog schuiven en de hero starten */
-  const loader = document.querySelector('.loader');
-  const root = document.documentElement;
-  if (loader && root.classList.contains('is-loading')) {
-    const start = performance.now();
-    let done = false;
-    const finish = () => {
-      if (done) return; done = true;
-      const wait = Math.max(0, 1000 - (performance.now() - start));
-      setTimeout(() => {
-        loader.classList.add('is-leaving');
-        root.classList.remove('is-loading');
-        loader.addEventListener('animationend', (e) => { if (e.target === loader) loader.remove(); });
-      }, wait);
-    };
-    const heroImg = document.querySelector('.hero-photo');
-    if (heroImg && !heroImg.complete) {
-      heroImg.addEventListener('load', finish, { once: true });
-      heroImg.addEventListener('error', finish, { once: true });
-    } else finish();
-    setTimeout(finish, 3000); // vangnet bij een trage verbinding
-  }
-
   /* Mobiel menu: paneel met de links onder de header */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('hoofdmenu');
@@ -48,6 +25,23 @@
   const sentinel = document.querySelector('.header-sentinel');
   if (header && sentinel && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
+  }
+
+  /* Actieve sectie: de link in het menu krijgt een lijn zolang je in die sectie bent */
+  const navLinks = [...document.querySelectorAll('.nav ul a[href^="#"]')];
+  const spyTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (spyTargets.length && 'IntersectionObserver' in window) {
+    const setCurrent = (id) => navLinks.forEach((a) => {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    spyTargets.forEach((t) => spy.observe(t));
+    // Boven de eerste sectie (in de hero) is er geen actieve link
+    const hero = document.querySelector('.hero');
+    if (hero) new IntersectionObserver(([e]) => { if (e.isIntersecting) setCurrent(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
   }
 
   /* Materiaalkaart in de hero: wisselt elke 5 s, pauzeert bij aanwijzen of focus, staat stil bij 'minder beweging' */
