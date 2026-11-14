@@ -48,7 +48,8 @@
   const heroCard = document.querySelector('[data-hero-card]');
   if (heroCard) {
     const slides = [...heroCard.querySelectorAll('.hero-slide')];
-    const dots = [...heroCard.querySelectorAll('.hero-dots button')];
+    const prev = heroCard.querySelector('[data-prev]');
+    const next = heroCard.querySelector('[data-next]');
     let current = 0;
     let timer = null;
     const show = (n) => {
@@ -59,11 +60,11 @@
         s.inert = !on;
         s.setAttribute('aria-hidden', String(!on));
       });
-      dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === current)));
     };
     const stop = () => { clearInterval(timer); timer = null; };
     const play = () => { stop(); if (!reduce) timer = setInterval(() => show(current + 1), 5000); };
-    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+    if (prev) prev.addEventListener('click', () => { show(current - 1); play(); });
+    if (next) next.addEventListener('click', () => { show(current + 1); play(); });
     heroCard.addEventListener('mouseenter', stop);
     heroCard.addEventListener('mouseleave', play);
     heroCard.addEventListener('focusin', stop);

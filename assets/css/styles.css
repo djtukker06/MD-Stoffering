@@ -35,7 +35,7 @@
   --edge: clamp(14px, 1.6vw, 32px);   /* zijmarge, ook op grote schermen klein */
   --gap: clamp(10px, 1vw, 16px);      /* ruimte tussen kaarten */
   --pad: clamp(22px, 3vw, 56px);      /* binnenrand van de groene kaarten */
-  --sec: clamp(56px, 6vw, 104px);     /* ruimte boven en onder een sectie */
+  --sec: clamp(64px, 7.2vw, 128px);   /* ruimte boven en onder een sectie */
   --header-h: 76px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -143,13 +143,17 @@ button, input, textarea { font: inherit; color: inherit; }
   border-radius: var(--r-lg); background: var(--frame);
 }
 .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
-/* Zachte schaduw linksonder, alleen achter de tekst, zodat witte letters leesbaar blijven */
+/* Laag over de foto voor de witte tekst: een dunne, gelijke tint over de hele foto en een schaduw
+   linksonder die in kleine stappen uitloopt, zodat je geen rand ziet waar de foto donkerder wordt */
 .hero-frame::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(120% 90% at 0% 100%, rgba(10, 18, 13, .62) 0%, rgba(10, 18, 13, .28) 42%, rgba(10, 18, 13, 0) 68%);
+  background:
+    radial-gradient(150% 125% at 0% 100%, rgba(10, 18, 13, .5) 0%, rgba(10, 18, 13, .42) 18%, rgba(10, 18, 13, .3) 36%, rgba(10, 18, 13, .18) 54%, rgba(10, 18, 13, .08) 72%, rgba(10, 18, 13, .02) 88%, rgba(10, 18, 13, 0) 100%),
+    rgba(10, 18, 13, .12);
 }
-.hero-copy { display: grid; justify-items: start; gap: clamp(14px, 1.4vw, 22px); max-width: 52rem; color: #fff; }
-.hero-title { text-shadow: 0 2px 24px rgba(0, 0, 0, .18); }
+.hero-copy { display: grid; justify-items: start; gap: clamp(14px, 1.4vw, 22px); max-width: 60rem; color: #fff; }
+.hero-title { text-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 2px 30px rgba(0, 0, 0, .34); }
+.hero-lead { text-shadow: 0 1px 14px rgba(0, 0, 0, .4); }
 .hero-lead { max-width: 40em; font-size: clamp(1.02rem, 1.2vw, 1.25rem); line-height: 1.5; color: rgba(255, 255, 255, .9); text-wrap: balance; }
 .hero-copy .btn { margin-top: clamp(4px, .6vw, 10px); }
 
@@ -164,11 +168,14 @@ button, input, textarea { font: inherit; color: inherit; }
 .hero-slide.is-active { transition-delay: 0s; }
 .hero-slide .tile-img { aspect-ratio: 16 / 10; }
 .hero-slide:hover .tile-title { color: var(--green); }
-.hero-dots { display: none; justify-content: flex-end; margin-top: 2px; }
-.js .hero-dots { display: flex; }
-.hero-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
-.hero-dots button::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--rule); transition: background-color .3s var(--ease), width .3s var(--ease); }
-.hero-dots button[aria-pressed="true"]::before { width: 16px; border-radius: 3px; background: var(--ink); }
+/* Pijltjes onder de kaart: vorige en volgende (alleen met JS) */
+.hero-nav { display: none; justify-content: flex-end; margin: 0 -6px -6px 0; }
+.js .hero-nav { display: flex; }
+.hero-nav button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: color .3s var(--ease); }
+.hero-nav button i { transition: translate .35s var(--ease); }
+.hero-nav button:hover { color: var(--green); }
+.hero-nav button:hover .ph-arrow-left { translate: -3px 0; }
+.hero-nav button:hover .ph-arrow-right { translate: 3px 0; }
 
 /* ---------- Kaart: foto, naam en een regel tekst (diensten en de kaart in de hero) ---------- */
 .tile-img { display: block; overflow: hidden; border-radius: var(--r-sm); background: var(--line); }
@@ -327,7 +334,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* De footer is een eigen witte kaart met afstand tot de groene contactkaart, zodat je ziet waar hij begint */
 .site-footer {
   position: relative; overflow: hidden; container-type: inline-size;
-  margin: clamp(48px, 6vw, 104px) var(--edge) var(--edge);
+  margin: var(--sec) var(--edge) var(--edge);
   padding: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 56px) clamp(16px, 2vw, 28px);
   background: var(--surface); border-radius: var(--r-lg);
 }
@@ -397,7 +404,9 @@ button, input, textarea { font: inherit; color: inherit; }
   .hero-card { display: none; }
   .hero-frame { height: calc(100svh - var(--header-h) - var(--edge)); min-height: 520px; max-height: 820px; }
   .hero-photo { object-position: 70% 50%; }
-  .hero-frame::before { background: linear-gradient(to top, rgba(10, 18, 13, .7) 0%, rgba(10, 18, 13, .35) 45%, rgba(10, 18, 13, 0) 75%); }
+  /* Kop blijft op twee regels, ook op een smalle telefoon */
+  .hero-title { font-size: clamp(1.9rem, 9.6vw, 2.6rem); }
+  .hero-frame::before { background: linear-gradient(to top, rgba(10, 18, 13, .7) 0%, rgba(10, 18, 13, .52) 22%, rgba(10, 18, 13, .3) 46%, rgba(10, 18, 13, .12) 68%, rgba(10, 18, 13, 0) 88%), rgba(10, 18, 13, .12); }
 }
 @media (max-width: 719px) {
   .header-tel { padding-left: 0; border-left: 0; font-size: 0.875rem; }

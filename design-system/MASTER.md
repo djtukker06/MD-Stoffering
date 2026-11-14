@@ -34,6 +34,7 @@ Eén familie: Onest (variabel, 300-600), het font van het Northwest-voorbeeld. G
 ## Vorm
 - Afgeronde hoeken in drie maten: `--r-lg` 18px (hero-kader, groene kaarten, merkenbalk, 404-vlak), `--r` 10px (kaarten, vragen, formulier), `--r-sm` 6px (knoppen, keuzevakjes, velden, foto in een kaart).
 - Zijmarge `--edge` (14-32px), ook op grote schermen; `.shell` stopt pas bij 2560px.
+- Ruimte tussen secties: `--sec` (64-128px), ook boven de footer.
 - Geen lijnen tussen secties; ritme komt van ruimte en van de afwisseling licht / wit / groen.
 - Kaart (`.tile`): wit, 10px binnenrand, foto met kleine radius, naam met pijl, één regel tekst. Zelfde vorm in de hero (`.hero-slide`) en bij de diensten. Hover: schaduw `--shade`, 2px omhoog, foto zoomt licht.
 - Tekstbreedte begrenzen met `max-width` in ch/em.
@@ -41,7 +42,7 @@ Eén familie: Onest (variabel, 300-600), het font van het Northwest-voorbeeld. G
 
 ## Rust (keuze klant, 2026-11-13)
 - Eén blikvanger per sectie: een kop, een foto of een vlak.
-- Foto's blijven schoon. **Uitzondering: de hero**, waar de tekst op de foto staat zoals in het Northwest-voorbeeld, met een zachte radiale schaduw linksonder (`.hero-frame::before`), op mobiel een verloop van onder.
+- Foto's blijven schoon. **Uitzondering: de hero**, waar de tekst op de foto staat zoals in het Northwest-voorbeeld, met een laag die niet mag opvallen (`.hero-frame::before`): een dunne, gelijke tint over de hele foto (12%) plus een schaduw linksonder die in kleine stappen uitloopt, en een zachte tekstschaduw. Op mobiel een verloop van onder. De foto mag nergens zichtbaar 'wegvagen' (keuze klant, 2026-11-14).
 - Geen omlijnde pil-labels en geen iconen in gekleurde cirkels.
 - Eén knop per scherm; verdere acties zijn tekstlinks.
 - Liever een sectie samenvoegen of schrappen dan een nieuwe toevoegen.
@@ -52,7 +53,7 @@ Geschrapt: laadscherm, Uitgelicht, de vloerwijzer (keuze klant: "mag helemaal we
 
 ## Opbouw homepage
 1. Header (76px, sticky): logo links; rechts Diensten, Over ons, Vragen, Contact, een verticale lijn en het telefoonnummer. Lijn onder de header pas na scrollen; de link van de sectie waarin je bent houdt zijn lijn. Mobiel (<1140px): telefoon + menuknop met paneel en de knop "Start een project". Onder 400px wordt het telefoonnummer een icoonknop.
-2. Hero: kader met `hero-woonkamer` tot onderaan het scherm. Linksonder kop "Samen maken we jouw vloer af" (2 regels), één zin van 2 regels ("Wij leggen vloeren, bekleden trappen en leveren raamdecoratie. Uit Vriezenveen, op afspraak.") en de knop "Start een project". Rechtsonder de witte kaart met PVC in visgraat, Trapbekleding en Tapijt (wisselt elke 5 s, bolletjes, pauzeert bij aanwijzen/focus, stil bij minder beweging). Onder 760px verdwijnt de kaart.
+2. Hero: kader met `hero-woonkamer` tot onderaan het scherm. Linksonder kop "Samen maken we jouw vloer af" (2 regels), één zin van 2 regels ("Wij leggen vloeren, bekleden trappen en leveren raamdecoratie. Uit Vriezenveen, op afspraak.") en de knop "Start een project" in lime (`.btn-lime`, keuze klant; elders blijft de knop bosgroen). Rechtsonder de witte kaart met PVC in visgraat, Trapbekleding en Tapijt (wisselt elke 5 s, pijltje naar links en rechts onder de kaart in plaats van bolletjes, pauzeert bij aanwijzen/focus, stil bij minder beweging). Onder 760px verdwijnt de kaart en wordt de kop kleiner, zodat hij op twee regels blijft.
 3. Diensten (#diensten): kop en korte regel **in het midden**; 7 witte kaarten met foto, naam en één regel + een groene advieskaart ("Twijfel je nog? Je krijgt persoonlijk advies op maat.") naar het formulier. Een kaart opent het formulier met die dienst aangevinkt. Ankers #dienst-*.
 4. Over ons (#over): donkergroene kaart. Links de foto van de bus tot de rand van de kaart, rechts kop "Je ziet ons vaker bij jou voor de deur *dan in de winkel*" (laatste deel in lime), een korte alinea (al jaren, raamdecoratie maakt het compleet, op afspraak langskomen aan het Westeinde, daarna rijdt de bus naar jou), drie punten met lime vinkjes en onderaan "Westeinde 94 / Vriezenveen / uitsluitend op afspraak". Achter de tekst een zachte visgraat (6%).
 5. Merken: witte balk direct onder de groene kaart; links "Wij werken samen met deze merken", rechts een lopende band met de 6 logo's in kleur (JS kopieert de rij voor een naadloze lus; pauzeert bij aanwijzen; zachte vervaging aan de randen). Bij minder beweging staan de logo's stil in een rij.
