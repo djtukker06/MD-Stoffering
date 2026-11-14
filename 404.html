@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261114r1">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261114h1">
   
   <script>
     document.documentElement.classList.add('js');
@@ -22,7 +22,7 @@
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
 
   <div class="shell">
-  <!-- HEADER: logo, tekstlinks in hoofdletters, telefoonnummer; dunne lijn eronder -->
+  <!-- HEADER: logo links; rechts genummerde links, een scheidingslijn en het telefoonnummer -->
   <div class="header-sentinel" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="MD Stoffering, naar de homepage">
@@ -30,15 +30,15 @@
     </a>
     <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
       <ul>
-          <li><a href="/#diensten">Diensten</a></li>
-          <li><a href="/#vloerwijzer">Vloerwijzer</a></li>
-          <li><a href="/#over">Over ons</a></li>
-          <li><a href="/#vragen">Vragen</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/#over">Over ons<sup aria-hidden="true">01</sup></a></li>
+          <li><a href="/#diensten">Diensten<sup aria-hidden="true">02</sup></a></li>
+          <li><a href="/#vloerwijzer">Vloerwijzer<sup aria-hidden="true">03</sup></a></li>
+          <li><a href="/#vragen">Vragen<sup aria-hidden="true">04</sup></a></li>
+          <li><a href="/#start">Contact<sup aria-hidden="true">05</sup></a></li>
       </ul>
-      <a class="btn btn-solid nav-cta" href="/#start">Start een project</a>
+      <a class="btn btn-solid nav-cta" href="/#start">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </nav>
-    <a class="link header-cta" href="tel:+31620667238">Bel 06 - 20667238 <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    <a class="header-tel" href="tel:+31620667238"><span class="sr-only">Bel </span>06 - 20667238</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hoofdmenu">
       <span class="sr-only">Menu</span>
       <i class="ph ph-list" aria-hidden="true"></i>
@@ -46,15 +46,18 @@
   </header>
 
   <main id="main">
-    <section class="hero nf" id="top" aria-labelledby="nf-titel">
-      <div class="hero-row">
-        <p class="hero-title" aria-hidden="true" data-in style="--i:0">404.</p>
-        <h1 class="kicker" id="nf-titel" data-in style="--i:1">Hier ligt nog<br><em>geen vloer.</em></h1>
-        <a class="btn" href="/" data-in style="--i:2">Naar de homepage</a>
-      </div>
-      <div class="nf-panel">
-        <p>Deze pagina bestaat niet (meer). Misschien klopt de link niet of is de pagina verhuisd.</p>
-        <a class="btn btn-ghost" href="tel:+31620667238"><i class="ph ph-phone" aria-hidden="true"></i>06 - 20667238</a>
+    <!-- Zelfde kader als de hero op de homepage, met een groen visgraatvlak in plaats van een foto -->
+    <section class="hero" id="top" aria-labelledby="nf-titel">
+      <div class="hero-frame nf-panel">
+        <div class="hero-copy">
+          <p class="hero-kicker" data-in style="--i:0">Fout 404</p>
+          <h1 class="hero-title" id="nf-titel" data-in style="--i:1">Hier ligt nog<br>geen vloer</h1>
+          <p class="hero-lead" data-in style="--i:2">Deze pagina bestaat niet (meer). Misschien klopt de link niet of is de pagina verhuisd.</p>
+          <div class="hero-actions" data-in style="--i:3">
+            <a class="btn btn-lime" href="/">Naar de homepage <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost" href="tel:+31620667238"><i class="ph ph-phone" aria-hidden="true"></i>06 - 20667238</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -115,6 +118,6 @@
   </footer>
   </div>
 
-  <script src="/assets/js/main.js?v=20261114r1" defer></script>
+  <script src="/assets/js/main.js?v=20261114h1" defer></script>
 </body>
 </html>

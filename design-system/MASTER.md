@@ -1,48 +1,50 @@
 # MD Stoffering - ontwerpregels (master)
 
-Gebruik dit bestand als bron voor elke volgende pagina. Geldt voor de branch `development` (redesign; op 2026-11-14 omgezet naar de lichte, rechte stijl van het Tiron-voorbeeld). `main` bevat nog het vorige ontwerp (Albion-stijl).
+Gebruik dit bestand als bron voor elke volgende pagina. Geldt voor het redesign (op 2026-11-14 omgezet naar een hero naar voorbeeld van Northwest Flooring; daarvoor de lichte, rechte Tiron-stijl). `main` bevat nog het vorige ontwerp (Albion-stijl).
 
 ## Design Read
 Homepage van een lokaal vloerenbedrijf voor huiseigenaren. Doel van het redesign: duidelijk anders en rijker dan de oude site, zodat de klant de meerwaarde ziet.
-Inspiratie: de hero van het Tiron-concept (screenshot van de klant, 2026-11-14), niet gekopieerd. Overgenomen als principe: lichte pagina, dunne groene lijnen, rechte hoeken, grote titel in hoofdletters met daarnaast een korte regel met cursieve groene woorden en een omlijnde knop, daaronder een foto over de volle breedte.
-Eigen identiteit: bosgroen + merk-lime, Archivo, het vloerenvak als beeldtaal (visgraat) en het woordmerk "MD Stoffering" als opening (hero) en afsluiting (footer).
+Inspiratie: de hero van Northwest Flooring (Framer-template 'Flooring Company', nwflooring.framer.website), gekozen door de ontwerper op 2026-11-14 uit het inspiratieonderzoek. Overgenomen als principe, niet als kopie: één grote foto in een afgerond kader dat bijna het hele scherm vult, linksonder een klein gespatieerd label, een grote kop in gewone schrijfwijze, twee regels tekst en één gevulde knop; rechtsonder een witte kaart met een materiaalfoto die wisselt. Header met genummerde links en het telefoonnummer.
+De rest van de site sluit daarop aan: dezelfde koppen, labels met het nummer uit het menu, dezelfde afgeronde hoeken, de witte kaart uit de hero als vorm voor de diensten, en de groene band in hetzelfde kader als de hero.
+Niet overgenomen uit het template: omlijnde pil-labels, gecentreerde koppen, tekst op foto's buiten de hero, fotokaarten met verloop.
+Eigen identiteit: bosgroen + merk-lime, Archivo, visgraat in de vloerwijzer-tegel en op de 404, het woordmerk "MD Stoffering" in de footer.
 Dials (taste-skill): variance 5, motion 4, density 3.
 
 ## Kleur
 | Token | Waarde | Gebruik |
 |---|---|---|
 | --paper | #F3F4EE | pagina-achtergrond, formulierpaneel |
-| --surface | #FFFFFF | invoervelden |
-| --frame | #1D3A2C | bosgroen: de band "Start een project", resultaat van de vloerwijzer, gevulde knoppen, gekozen opties |
-| --green | #2E6A4C | cursieve accentwoorden, kleine titels in de footer, hover (5.8:1 op paper) |
+| --surface | #FFFFFF | kaarten (hero, diensten), invoervelden, keuzevakjes |
+| --frame | #1D3A2C | bosgroen: groene band, gevulde knoppen, resultaat vloerwijzer, gekozen opties, achtergrond van het hero-kader tijdens laden |
+| --green | #2E6A4C | nummer in labels, titels in de footer, hover (5.8:1 op paper) |
 | --ink | #131B16 | tekst |
-| --muted | #56615A | secundaire tekst (6.1:1 op paper) |
-| --accent | #A7C957 | merk-lime: blokje voor een label, vinkjes, knop en cursief op groen, focusrand. Wisselen met `python3 scripts/kleur.py` |
-| --rule | groen 50% | de dunne lijn onder de header en tussen secties |
+| --muted | #56615A | secundaire tekst, labels (6.1:1 op paper) |
+| --accent | #A7C957 | merk-lime: knop op groen, vinkjes, nummer in labels op groen, focusrand. Wisselen met `python3 scripts/kleur.py` |
+| --rule | groen 22% | dunne lijn tussen secties; onder de header pas na scrollen |
 
 Lime nooit als tekstkleur op licht. Alleen licht thema (keuze klant).
 
 ## Typografie
-Eén familie: Archivo (variabel: breedte en gewicht, met cursief).
-- Titels (`.hero-title`, `.h2`): 500, hoofdletters, tracking -0.03em, regelhoogte .9, eindigen op een punt ("Diensten.").
-- Korte regel (`.kicker`): 400, breedte 112%, hoofdletters; de woorden die ertoe doen in `<em>` (cursief + groen, op groen lime).
-- Statement en lopende tekst: gewone schrijfwijze, 400. Body 17px.
-- Labels, navigatie, knoppen en links: 13px, 500, hoofdletters, tracking .06-.07em.
+Eén familie: Archivo (variabel).
+- Koppen (`.hero-title`, `.h2`, `.statement`, `.wijzer-name`): 400, gewone schrijfwijze, tracking -0.03em, regelhoogte 1-1.1, zonder punt aan het eind. Hero ~108px, h2 ~80px op 1440px breed.
+- Label (`.label`, `.hero-kicker`): 12px, 500, HOOFDLETTERS, tracking .26-.32em; bij genummerde secties het nummer uit het menu ervoor in groen (`<span>02</span>Diensten`).
+- Korte tekst naast een kop (`.sec-intro`): gewone schrijfwijze, ~18px, muted.
+- Knoppen, links en navigatie: gewone schrijfwijze, 15px, 450-500. Geen hoofdletters meer in knoppen.
+- Body 17px. Kleine labels boven velden en keuzes: 12px hoofdletters, tracking .2em.
 
 ## Vorm
-- Rechte hoeken overal (geen radius). Knoppen zijn omlijnde rechthoeken; hover vult ze groen.
-- Zijmarge `--edge` (14-32px), ook op grote schermen; `.shell` stopt pas bij 2560px. Foto's lijnen uit met de tekst.
-- Secties (`.sec`) worden gescheiden door één dunne groene lijn, niet door kaarten of vlakken. De enige vlakken: de groene band "Start een project" (volle breedte), het groene resultaat van de vloerwijzer en de visgraattegel bij de diensten.
-- Elke sectie opent met `.sec-head`: grote titel links, korte regel rechts.
+- Afgeronde hoeken in drie maten: `--r-lg` 18px (hero-kader, groene band, 404-vlak), `--r` 10px (foto's, kaarten, resultaat vloerwijzer, formulier), `--r-sm` 6px (knoppen, keuzevakjes, velden, foto in een kaart).
+- Zijmarge `--edge` (14-32px), ook op grote schermen; `.shell` stopt pas bij 2560px. Het hero-kader en de groene band staan binnen die marge.
+- Secties (`.sec`) worden gescheiden door één dunne lijn. Vlakken: het hero-kader, de witte kaarten, het groene resultaat van de vloerwijzer en de groene band.
+- Kaart (`.tile`): wit, 10px binnenrand, foto met kleine radius, naam met pijl, één regel tekst. Zelfde vorm in de hero (`.hero-slide`) en bij de diensten. Hover: schaduw `--shade`, 2px omhoog, foto zoomt licht.
 - Tekstbreedte begrenzen met `max-width` in ch/em, niet met een smalle container.
-- Geen verlopen (gradients) over foto's, geen tekst of blokken op foto's.
 - Geen zeshoek (hoort bij de oude site).
 
 ## Rust (keuze klant, 2026-11-13)
 De klant vond eerdere versies te druk: "lastig om te bepalen waar je eerst naar moet kijken". Daarom:
 - Eén blikvanger per sectie: een kop, een foto of een vlak.
-- Foto's blijven schoon; de naam staat eronder.
-- Geen omlijnde pil-labels en geen iconen in gekleurde cirkels. Een label is kleine tekst met een lime blokje (`.eyebrow`), maximaal drie per pagina.
+- Foto's blijven schoon; de naam staat eronder. **Uitzondering (2026-11-14): de hero**, waar de tekst op de foto staat zoals in het Northwest-voorbeeld. Daar ligt een zachte radiale schaduw linksonder achter de tekst (`.hero-frame::before`), op mobiel een verloop van onder. Nergens anders tekst, verlopen of blokken op foto's.
+- Geen omlijnde pil-labels en geen iconen in gekleurde cirkels.
 - Eén knop per scherm; verdere acties zijn tekstlinks met een lijn eronder (`.link`).
 - Liever een sectie samenvoegen of schrappen dan een nieuwe toevoegen.
 
@@ -52,33 +54,33 @@ De klant vond eerdere versies te druk: "lastig om te bepalen waar je eerst naar 
 - Merklogo's (jpg met witte achtergrond) staan met `mix-blend-mode: multiply` op de lichte pagina.
 
 ## Opbouw homepage
-1. Header: logo, 5 tekstlinks in hoofdletters (Diensten, Vloerwijzer, Over ons, Vragen, Contact), rechts "Bel 06 - 20667238" als onderstreepte link; dunne lijn eronder. Sticky. Mobiel (<1140px): omlijnde menuknop, paneel met de links onder elkaar en de knop "Start een project".
-2. Hero: op één rij de titel "MD Stoffering.", de regel "Samen *maken* we jouw vloer *af.*" en de omlijnde knop "Start een project"; daaronder de foto van de woonkamer over de volle breedte tot onderaan het scherm. Onder 1140px staat de titel op een eigen regel, onder 720px alles onder elkaar.
-3. Over ons (#over): label, statement met cursieve woorden en de vijf punten van de oude site; foto van de bedrijfsbus ernaast.
+1. Header (76px, sticky): logo links; rechts vijf links in gewone schrijfwijze met klein nummer erboven (Over ons 01, Diensten 02, Vloerwijzer 03, Vragen 04, Contact 05, in de volgorde van de pagina), een verticale lijn en het telefoonnummer. Lijn onder de header pas na scrollen. Mobiel (<1140px): telefoon + menuknop; paneel met de links (nummer rechts) en de knop "Start een project". Onder 400px alleen de menuknop.
+2. Hero: kader met `hero-woonkamer` (visgraat, open haard, gele fauteuil) tot onderaan het scherm. Linksonder: label "MD Stoffering · Vriezenveen", kop "Samen maken we jouw vloer af", één zin met de diensten, knop "Start een project". Rechtsonder de witte kaart met PVC in visgraat, Trapbekleding en Tapijt (wisselt elke 5 s, bolletjes om te kiezen, pauzeert bij aanwijzen/focus, staat stil bij minder beweging; links naar #dienst-*). Onder 760px verdwijnt de kaart.
+3. 01 Over ons (#over): label, statement en de vijf punten van de oude site; foto van de bedrijfsbus ernaast.
 4. Merken: strook tussen twee lijnen met label en 6 logo's in grijstinten.
-5. Diensten (#diensten): 7 foto's met de naam en een pijl eronder + een groene visgraattegel naar de vloerwijzer. Ankers #dienst-*.
-6. Uitgelicht: PVC en Trapbekleding naast elkaar; foto boven, kop, twee zinnen en een tekstlink onder.
-7. Vloerwijzer (#vloerwijzer): keuzes (omlijnde vakjes) links, foto + groen resultaat met lime knop rechts. Scores en redenen in main.js, afkomstig uit de oude site.
-8. Vragen (#vragen): telefoonregel links, vijf regels met lijnen (`<details name="faq">`) rechts.
-9. Start een project (groene band, #start): contact links, formulier met dienst-vakjes in een licht paneel rechts. Verstuurt nu via mailto (geen backend); `data-start` vinkt de dienst alvast aan.
+5. 02 Diensten (#diensten): kop "Van ondervloer tot raam", 7 witte kaarten met foto, naam en één regel + een groene visgraattegel naar de vloerwijzer. Ankers #dienst-*.
+6. Uitgelicht (zonder label): kop "Vloeren en trappen die het huis afmaken"; PVC en Trapbekleding naast elkaar, foto boven, kop, twee zinnen en een tekstlink.
+7. 03 Vloerwijzer (#vloerwijzer): kop "Welke vloer past bij jou?" met de uitleg rechts; keuzes links, foto + groen resultaat met lime knop rechts. Scores en redenen in main.js, afkomstig uit de oude site.
+8. 04 Vragen (#vragen): telefoonregel links, vijf regels met lijnen (`<details name="faq">`) rechts.
+9. 05 Contact / Start een project (#start): groene band in een afgerond kader; contact links, formulier met dienst-vakjes in een licht paneel rechts. Verstuurt nu via mailto (geen backend); `data-start` vinkt de dienst alvast aan.
 10. Footer (#contact): tagline, contact, adres, diensten, socials, groot woordmerk (MD-beeldmerk + "STOFFERING" in Archivo).
 
 ## Copy (stop-slop)
 - Eén CTA-label: "Start een project" (naar #start).
 - Geen em-dashes, geen versterkende bijwoorden, actieve zinnen, "je" als aanspreekvorm.
-- Alleen feiten van de oude site. Geen verzonnen cijfers of projecten; de meeste foto's zijn sfeerbeelden van leveranciers.
+- Alleen feiten van de oude site. Geen verzonnen cijfers of projecten; de meeste foto's zijn sfeerbeelden van leveranciers. De regels onder de dienstkaarten komen uit de dienstteksten, de veelgestelde vragen en de vloerwijzer.
 
 ## Beweging
-- Laadscherm (groen, logo + lime lijn), hero-entree, header zakt in beeld (fill backwards, zodat er geen transform achterblijft).
-- Onthullen via IntersectionObserver. Hover: foto zoomt licht, tekst en pijl kleuren groen.
-- Alles uit bij prefers-reduced-motion.
+- Laadscherm (groen, logo + lime lijn), daarna zoomt de herofoto in het kader en komt de tekst gestaffeld omhoog; de kaart als laatste. Header zakt in beeld (fill backwards).
+- Onthullen via IntersectionObserver. Hover: foto zoomt licht, kaart krijgt schaduw, tekst en pijl kleuren groen, navigatielink krijgt een lijn.
+- Alles uit bij prefers-reduced-motion (ook het wisselen van de herokaart).
 
 ## 404-pagina
-`404.html`: zelfde header/footer en dezelfde hero-rij ("404." + "Hier ligt nog *geen vloer.*" + knop naar de homepage), met een groen visgraatvlak in plaats van de foto. Absolute paden. noindex.
+`404.html`: zelfde header en footer, en hetzelfde hero-kader met een groen visgraatvlak in plaats van een foto: label "Fout 404", kop "Hier ligt nog geen vloer", één zin uitleg, lime knop naar de homepage en een knop met het telefoonnummer. Absolute paden. noindex.
 `index.html` en `404.html` delen header en footer; pas ze in beide aan.
 
 ## Video (Remotion)
 Map `video/` bevat een Remotion-project met compositie `Hero`. Staat niet op de site (keuze klant). Render: `assets/video/hero.mp4`.
 
 ## Lokaal draaien
-`python3 scripts/serve.py 4175` (development) en `python3 scripts/serve.py 4174 ../md-stoffering-main` (main-worktree). De server stuurt no-store en toont 404.html.
+`python3 scripts/serve.py 4175` (development), `python3 scripts/serve.py 4174 ../md-stoffering-main` (main-worktree). De server stuurt no-store en toont 404.html.

@@ -50,6 +50,35 @@
     new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting), { threshold: 0 }).observe(sentinel);
   }
 
+  /* Materiaalkaart in de hero: wisselt elke 5 s, pauzeert bij aanwijzen of focus, staat stil bij 'minder beweging' */
+  const heroCard = document.querySelector('[data-hero-card]');
+  if (heroCard) {
+    const slides = [...heroCard.querySelectorAll('.hero-slide')];
+    const dots = [...heroCard.querySelectorAll('.hero-dots button')];
+    let current = 0;
+    let timer = null;
+    const show = (n) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        const on = k === current;
+        s.classList.toggle('is-active', on);
+        s.inert = !on;
+        s.setAttribute('aria-hidden', String(!on));
+      });
+      dots.forEach((d, k) => d.setAttribute('aria-pressed', String(k === current)));
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const play = () => { stop(); if (!reduce) timer = setInterval(() => show(current + 1), 5000); };
+    dots.forEach((d, k) => d.addEventListener('click', () => { show(k); play(); }));
+    heroCard.addEventListener('mouseenter', stop);
+    heroCard.addEventListener('mouseleave', play);
+    heroCard.addEventListener('focusin', stop);
+    heroCard.addEventListener('focusout', (e) => { if (!heroCard.contains(e.relatedTarget)) play(); });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+    show(0);
+    play();
+  }
+
   /* Vloerwijzer: ruimte + wensen -> best passende vloer, met de redenen erbij.
      De punten en redenen komen uit de dienstteksten van MD Stoffering. */
   const wijzer = document.querySelector('[data-wijzer]');
