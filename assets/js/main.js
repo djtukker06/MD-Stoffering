@@ -73,71 +73,14 @@
     play();
   }
 
-  /* Vloerwijzer: ruimte + wensen -> best passende vloer, met de redenen erbij.
-     De punten en redenen komen uit de dienstteksten van MD Stoffering. */
-  const wijzer = document.querySelector('[data-wijzer]');
-  const result = document.querySelector('.wijzer-result');
-  if (wijzer && result) {
-    const FLOORS = {
-      pvc:        { name: 'PVC', dienst: 'PVC', img: 'dienst-pvc-800.webp', alt: 'Lichte pvc-vloer in houtlook onder een eettafel' },
-      laminaat:   { name: 'Laminaat', dienst: 'Laminaat', img: 'dienst-laminaat-800.webp', alt: 'Stoel van rotan en staal op een lichte laminaatvloer' },
-      vinyl:      { name: 'Vinyl', dienst: 'Vinyl', img: 'dienst-vinyl-800.webp', alt: 'Woonkamer met een vinylvloer in visgraatpatroon' },
-      tapijt:     { name: 'Tapijt', dienst: 'Tapijt', img: 'dienst-tapijt-800.webp', alt: 'Donkergrijs tapijt bij een glazen deur' },
-      traptapijt: { name: 'Trap met tapijt', dienst: 'Trapbekleding', img: 'uitgelicht-trap-tapijt-800.webp', alt: 'Witte trap bekleed met antraciet tapijt' },
-      trappvc:    { name: 'Trap met pvc', dienst: 'Trapbekleding', img: 'dienst-trap-800.webp', alt: 'Trap bekleed met pvc in houtlook' },
-    };
-    const ROOMS = {
-      woonkamer:  { pvc: [2, 'Past in elke ruimte in huis'], laminaat: [2, 'Natuurlijke uitstraling met houtlook'], vinyl: [2, 'Komt goed tot zijn recht in de woonkamer'], tapijt: [1, 'Geeft de kamer sfeer en warmte'] },
-      slaapkamer: { tapijt: [2, 'Geeft de kamer sfeer en comfort'], vinyl: [2, 'Komt goed tot zijn recht in de slaapkamer'], laminaat: [1, 'Natuurlijke uitstraling met houtlook'], pvc: [1, 'Past in elke ruimte in huis'] },
-      badkamer:   { pvc: [3, 'Geschikt voor vochtige ruimtes zoals de badkamer'] },
-      trap:       { traptapijt: [2, 'Veel keuze, van klassiek tot modern'], trappvc: [2, 'De hele trap of alleen de treden'] },
-    };
-    const WISHES = {
-      verwarming: { pvc: [3, 'Laat warmte goed door, dus geschikt voor vloerverwarming'] },
-      schoon:     { pvc: [2, 'Makkelijk te onderhouden'], laminaat: [2, 'Stofzuigen of dweilen is genoeg'], vinyl: [2, 'Makkelijk te reinigen'], trappvc: [2, 'Makkelijk schoon te houden'] },
-      zacht:      { tapijt: [3, 'Voelt zacht en warm aan'], vinyl: [1, 'Voelt comfortabel aan'], traptapijt: [3, 'Warm en zacht, ook op blote voeten'] },
-      stil:       { tapijt: [3, 'Absorbeert geluid'], pvc: [2, 'Werkt geluiddempend'], vinyl: [1, 'Draagt bij aan de akoestiek'], traptapijt: [3, 'Dempt contactgeluid op de trap'] },
-      prijs:      { laminaat: [3, 'Goede verhouding tussen prijs en prestatie'] },
-    };
-    const el = {
-      img: result.querySelector('.wijzer-img img'), name: result.querySelector('.wijzer-name'),
-      reasons: result.querySelector('.wijzer-reasons'), alt: result.querySelector('.wijzer-alt'), cta: result.querySelector('[data-start]'),
-    };
-    let shown = 'pvc';
-    const update = () => {
-      const room = ROOMS[wijzer.elements.ruimte.value];
-      const wishes = [...wijzer.querySelectorAll('input[name="wens"]:checked')].map((i) => i.value);
-      const ranked = Object.keys(room).map((key) => {
-        let score = room[key][0];
-        const reasons = [room[key][1]];
-        wishes.forEach((w) => { const m = WISHES[w][key]; if (m) { score += m[0]; reasons.unshift(m[1]); } });
-        return { key, score, reasons };
-      }).sort((a, b) => b.score - a.score);
-      const [best, second] = ranked;
-      const floor = FLOORS[best.key];
-      el.name.textContent = floor.name;
-      el.reasons.replaceChildren(...best.reasons.map((text) => {
-        const li = document.createElement('li');
-        const i = document.createElement('i');
-        i.className = 'ph ph-check'; i.setAttribute('aria-hidden', 'true');
-        li.append(i, text);
-        return li;
-      }));
-      el.alt.textContent = second ? 'Ook een optie: ' + FLOORS[second.key].name : '';
-      el.cta.dataset.start = floor.dienst;
-      if (best.key !== shown) {
-        shown = best.key;
-        el.img.removeAttribute('srcset');
-        el.img.src = 'assets/img/' + floor.img;
-        el.img.alt = floor.alt;
-        result.classList.remove('is-swapping');
-        void result.offsetWidth; // animatie opnieuw starten
-        result.classList.add('is-swapping');
-      }
-    };
-    wijzer.addEventListener('change', update);
-    wijzer.addEventListener('submit', (e) => e.preventDefault());
-    Object.values(FLOORS).forEach((f) => { new Image().src = 'assets/img/' + f.img; }); // vooraf laden, zodat wisselen direct gaat
+  /* Merkenbalk: de rij logo's wordt één keer gekopieerd (verborgen voor schermlezers), zodat de band naadloos doorloopt */
+  const track = document.querySelector('.marquee-track');
+  if (track && !reduce) {
+    const copy = track.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+    track.after(copy);
+    track.parentElement.classList.add('is-moving');
   }
 
   /* Start een project: knoppen met data-start vinken de juiste dienst alvast aan */

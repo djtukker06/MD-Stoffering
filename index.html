@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261114o1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261114p2">
   <link rel="preload" as="image" href="assets/img/hero-woonkamer-2200.webp" imagesrcset="assets/img/hero-woonkamer-1100.webp 1100w, assets/img/hero-woonkamer-2200.webp 2200w" imagesizes="100vw">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -20,7 +20,7 @@
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
 
   <div class="shell">
-  <!-- HEADER: logo links; rechts genummerde links (volgorde van de pagina), een scheidingslijn en het telefoonnummer -->
+  <!-- HEADER: logo links; rechts de links, een scheidingslijn en het telefoonnummer -->
   <div class="header-sentinel" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="MD Stoffering, naar boven">
@@ -28,11 +28,10 @@
     </a>
     <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
       <ul>
-          <li><a href="#diensten">Diensten<sup aria-hidden="true">01</sup></a></li>
-          <li><a href="#vloerwijzer">Vloerwijzer<sup aria-hidden="true">02</sup></a></li>
-          <li><a href="#over">Over ons<sup aria-hidden="true">03</sup></a></li>
-          <li><a href="#vragen">Vragen<sup aria-hidden="true">04</sup></a></li>
-          <li><a href="#start">Contact<sup aria-hidden="true">05</sup></a></li>
+          <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#over">Over ons</a></li>
+          <li><a href="#vragen">Vragen</a></li>
+          <li><a href="#start">Contact</a></li>
       </ul>
       <a class="btn btn-solid nav-cta" href="#start">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </nav>
@@ -44,7 +43,7 @@
   </header>
 
   <main id="main">
-    <!-- HERO: een grote foto in een afgerond kader; tekst linksonder, een wisselende materiaalkaart rechtsonder -->
+    <!-- HERO: een grote foto in een afgerond kader; kop en twee regels tekst linksonder, een wisselende materiaalkaart rechtsonder -->
     <section class="hero" id="top" aria-labelledby="hero-titel">
       <div class="hero-frame">
         <img class="hero-photo" src="assets/img/hero-woonkamer-2200.webp"
@@ -52,12 +51,11 @@
              sizes="100vw"
              alt="Woonkamer met een visgraatvloer, open haard en gele fauteuil" width="2200" height="1000" fetchpriority="high">
         <div class="hero-copy">
-          <p class="hero-kicker" data-in style="--i:0">MD Stoffering · Vriezenveen</p>
-          <h1 class="hero-title" id="hero-titel" data-in style="--i:1">Samen maken we<br>jouw vloer af</h1>
-          <p class="hero-lead" data-in style="--i:2">Wij leggen pvc, laminaat, vinyl en tapijt, bekleden trappen, egaliseren de ondervloer en leveren raamdecoratie.</p>
-          <a class="btn btn-solid" href="#start" data-in style="--i:3">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <h1 class="hero-title" id="hero-titel" data-in style="--i:0">Samen maken we<br>jouw vloer af</h1>
+          <p class="hero-lead" data-in style="--i:1">Wij leggen vloeren, bekleden trappen en leveren raamdecoratie. Uit Vriezenveen, op afspraak.</p>
+          <a class="btn btn-solid" href="#start" data-in style="--i:2">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
-        <aside class="hero-card" aria-label="Uit ons aanbod" data-hero-card data-in style="--i:4">
+        <aside class="hero-card" aria-label="Uit ons aanbod" data-hero-card data-in style="--i:3">
           <div class="hero-slides">
             <a class="hero-slide is-active" href="#dienst-pvc">
               <span class="tile-img"><img src="assets/img/greep-pvc-600.webp" alt="Pvc in visgraatpatroon van dichtbij" width="600" height="540"></span>
@@ -90,13 +88,10 @@
       </div>
     </section>
 
-    <!-- 01 DIENSTEN: wat we doen, direct na de hero. Een kaart opent het formulier met de dienst al aangevinkt. -->
+    <!-- DIENSTEN: kop in het midden, zeven witte kaarten + een advieskaart. Een kaart opent het formulier met de dienst al aangevinkt. -->
     <section class="sec" id="diensten" aria-labelledby="diensten-titel">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="label"><span>01</span>Diensten</p>
-          <h2 class="h2" id="diensten-titel">Van ondervloer tot raam</h2>
-        </div>
+      <div class="sec-head sec-head-center" data-reveal>
+        <h2 class="h2" id="diensten-titel">Van ondervloer tot raam</h2>
         <p class="sec-intro">Kies een dienst. We zetten hem alvast in je aanvraag.</p>
       </div>
       <ul class="svc-grid">
@@ -164,82 +159,36 @@
             </a>
           </li>
           <li class="svc" data-reveal style="--i:3">
-            <a class="tile tile-cta" href="#vloerwijzer">
-              <strong>Twijfel je welke vloer past?</strong>
-              <span class="tile-title">Naar de vloerwijzer<i class="ph ph-arrow-down" aria-hidden="true"></i></span>
+            <a class="tile tile-cta" href="#start">
+              <strong>Twijfel je nog? Je krijgt persoonlijk advies op maat.</strong>
+              <span class="tile-title">Start een project<i class="ph ph-arrow-down" aria-hidden="true"></i></span>
             </a>
           </li>
       </ul>
     </section>
 
-    <!-- 02 VLOERWIJZER: hulp bij kiezen; keuzes links, foto en groen resultaat rechts -->
-    <section class="sec" id="vloerwijzer" aria-labelledby="wijzer-titel">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="label"><span>02</span>Vloerwijzer</p>
-          <h2 class="h2" id="wijzer-titel">Welke vloer past bij jou?</h2>
-        </div>
-        <p class="sec-intro">Kies je ruimte en wat je belangrijk vindt. Je ziet direct welke vloer daarbij past.</p>
-      </div>
-      <div class="wijzer" data-reveal>
-        <form class="wijzer-form" data-wijzer>
-          <fieldset class="chips">
-            <legend>Voor welke ruimte?</legend>
-            <div class="chip-row">
-                <label class="chip"><input type="radio" name="ruimte" value="woonkamer" checked><span>Woonkamer</span></label>
-                <label class="chip"><input type="radio" name="ruimte" value="slaapkamer"><span>Slaapkamer</span></label>
-                <label class="chip"><input type="radio" name="ruimte" value="badkamer"><span>Badkamer</span></label>
-                <label class="chip"><input type="radio" name="ruimte" value="trap"><span>Trap</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="chips">
-            <legend>Wat vind je belangrijk?</legend>
-            <div class="chip-row">
-                <label class="chip"><input type="checkbox" name="wens" value="verwarming"><span>Vloerverwarming</span></label>
-                <label class="chip"><input type="checkbox" name="wens" value="schoon"><span>Makkelijk schoon</span></label>
-                <label class="chip"><input type="checkbox" name="wens" value="zacht"><span>Zacht en warm</span></label>
-                <label class="chip"><input type="checkbox" name="wens" value="stil"><span>Stil in huis</span></label>
-                <label class="chip"><input type="checkbox" name="wens" value="prijs"><span>Scherpe prijs</span></label>
-            </div>
-          </fieldset>
-          <p class="wijzer-note">Dit is een eerste richting. Persoonlijk advies op maat krijg je van ons.</p>
-        </form>
-        <div class="wijzer-result" aria-live="polite">
-          <figure class="wijzer-img"><img src="assets/img/dienst-pvc-800.webp" alt="Lichte pvc-vloer in houtlook onder een eettafel" width="800" height="1000" loading="lazy"></figure>
-          <div class="wijzer-card">
-            <p class="label">Dit past bij jou</p>
-            <div class="wijzer-body">
-              <h3 class="wijzer-name">PVC</h3>
-              <ul class="wijzer-reasons">
-                <li><i class="ph ph-check" aria-hidden="true"></i>Past in elke ruimte in huis</li>
-              </ul>
-              <p class="wijzer-alt">Ook een optie: Laminaat</p>
-              <a class="btn btn-lime" href="#start" data-start="PVC">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-            </div>
-          </div>
-        </div>
+    <!-- OVER ONS: donkergroene kaart met de bus en een kort verhaal; visgraat als vloerlijn achter de tekst -->
+    <section class="about-card" id="over" aria-labelledby="over-titel">
+      <figure class="about-photo" data-reveal>
+        <img src="assets/img/contact-bus-1200.webp" srcset="assets/img/contact-bus-800.webp 800w, assets/img/contact-bus-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="De bedrijfsbus van MD Stoffering met het groene logo" width="1200" height="900" loading="lazy">
+      </figure>
+      <div class="about-body" data-reveal style="--i:1">
+        <h2 class="about-title" id="over-titel">Je ziet ons vaker bij jou voor de deur <em>dan in de winkel</em></h2>
+        <p class="about-lead">Al jaren leggen we vloeren, bekleden we trappen en egaliseren we de ondervloer. Met raamdecoratie maken we het plaatje compleet. Aan het Westeinde kun je op afspraak langskomen. Daarna rijdt de bus naar jou.</p>
+        <ul class="about-points">
+          <li>Persoonlijk advies op maat</li>
+          <li>Ruime keuze aan vloeren en raamdecoratie</li>
+          <li>Samenwerking met veel topmerken</li>
+        </ul>
+        <p class="about-address">Westeinde 94<span aria-hidden="true">/</span>Vriezenveen<span aria-hidden="true">/</span>uitsluitend op afspraak</p>
       </div>
     </section>
 
-    <!-- 03 OVER ONS: waarom MD Stoffering, met de merken als bewijs eronder -->
-    <section class="sec about" id="over" aria-labelledby="over-titel">
-      <div class="about-text" data-reveal>
-        <p class="label"><span>03</span>Over ons</p>
-        <h2 class="statement" id="over-titel">Wij leggen al jaren vloeren, bekleden trappen en egaliseren de ondervloer. Met raamdecoratie maken we je huis af.</h2>
-        <ul class="points">
-          <li>Ruime keuze aan vloeren en raamdecoraties</li>
-          <li>Persoonlijk advies op maat</li>
-          <li>Jarenlange ervaring</li>
-          <li>Oog voor kwaliteit</li>
-          <li>Samenwerking met veel topmerken</li>
-        </ul>
-      </div>
-      <figure class="about-img" data-reveal style="--i:1">
-        <img src="assets/img/contact-bus-1200.webp" srcset="assets/img/contact-bus-800.webp 800w, assets/img/contact-bus-1200.webp 1200w" sizes="(min-width: 1024px) 33vw, 100vw" alt="De bedrijfsbus van MD Stoffering" width="1200" height="900" loading="lazy">
-      </figure>
-      <div class="brands" data-reveal>
-        <h3 class="label" id="merken-titel">Wij werken samen met deze merken</h3>
-        <ul class="logo-row" aria-labelledby="merken-titel">
+    <!-- MERKEN: witte balk met een lopende band van logo's in kleur; staat stil bij aanwijzen en bij 'minder beweging' -->
+    <section class="brands" aria-labelledby="merken-titel" data-reveal>
+      <h2 class="brands-title" id="merken-titel">Wij werken samen met deze merken</h2>
+      <div class="marquee">
+        <ul class="marquee-track">
             <li><img src="assets/img/logos/Vivafloors.jpg" alt="Vivafloors" width="300" height="140" loading="lazy"></li>
             <li><img src="assets/img/logos/Gelasta.jpg" alt="Gelasta" width="300" height="140" loading="lazy"></li>
             <li><img src="assets/img/logos/Gerflor.jpg" alt="Gerflor" width="300" height="140" loading="lazy"></li>
@@ -250,97 +199,92 @@
       </div>
     </section>
 
-    <!-- 04 VEELGESTELDE VRAGEN: telefoonregel links, vijf vragen met lijnen rechts -->
+    <!-- VRAGEN: kop en hulpregel links (blijft staan), vragen als witte kaarten rechts -->
     <section class="sec faq" id="vragen" aria-labelledby="faq-titel">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="label"><span>04</span>Vragen</p>
-          <h2 class="h2" id="faq-titel">Vijf vragen die we vaak krijgen</h2>
-        </div>
+      <div class="faq-side" data-reveal>
+        <h2 class="h2" id="faq-titel">Veelgestelde vragen</h2>
+        <p class="sec-intro">Staat je vraag er niet bij? Bel <a class="link-inline" href="tel:+31620667238">06 - 20667238</a>, op werkdagen van 09:00 tot 17:00 uur.</p>
       </div>
-      <div class="split">
-        <div class="split-text" data-reveal>
-          <p class="faq-help"><strong>Staat je vraag er niet bij?</strong> Bel <a class="link-inline" href="tel:+31620667238">06 - 20667238</a>, op werkdagen van 09:00 tot 17:00 uur.</p>
-        </div>
-        <div class="faq-list" data-reveal style="--i:1">
-          <details name="faq" open>
-            <summary>Wanneer is egaliseren nodig?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Dat hangt af van de ondervloer en van de vloer die erop komt. Bij een pvc-vloer is het vaak nodig: pvc is dun, dus je ziet oneffenheden terug. Ook na het aanleggen van vloerverwarming komt er vaak een egalisatielaag.</p>
-          </details>
-          <details name="faq">
-            <summary>Hoe snel kan ik verder na het egaliseren?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Een dag later is de vloer droog. Dan kunnen we verder met je nieuwe vloer.</p>
-          </details>
-          <details name="faq">
-            <summary>Is pvc geschikt voor vloerverwarming en de badkamer?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Ja. Pvc laat warmte goed door en past in elke ruimte in huis, ook in vochtige ruimtes zoals de badkamer.</p>
-          </details>
-          <details name="faq">
-            <summary>Bekleden jullie een trap met tapijt of met pvc?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Allebei. Tapijt dempt geluid en voelt warm en zacht. Met pvc bekleden we de hele trap of alleen de treden.</p>
-          </details>
-          <details name="faq">
-            <summary>Kan ik bij jullie langskomen?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-            <p>Wij zijn uitsluitend op afspraak geopend. Bel ons op werkdagen tussen 09:00 en 17:00 uur, of vul het formulier in.</p>
-          </details>
-        </div>
+      <div class="faq-list" data-reveal style="--i:1">
+        <details name="faq" open>
+          <summary>Wanneer is egaliseren nodig?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Dat hangt af van de ondervloer en van de vloer die erop komt. Bij een pvc-vloer is het vaak nodig: pvc is dun, dus je ziet oneffenheden terug. Ook na het aanleggen van vloerverwarming komt er vaak een egalisatielaag.</p>
+        </details>
+        <details name="faq">
+          <summary>Hoe snel kan ik verder na het egaliseren?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Een dag later is de vloer droog. Dan kunnen we verder met je nieuwe vloer.</p>
+        </details>
+        <details name="faq">
+          <summary>Is pvc geschikt voor vloerverwarming en de badkamer?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Ja. Pvc laat warmte goed door en past in elke ruimte in huis, ook in vochtige ruimtes zoals de badkamer.</p>
+        </details>
+        <details name="faq">
+          <summary>Bekleden jullie een trap met tapijt of met pvc?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Allebei. Tapijt dempt geluid en voelt warm en zacht. Met pvc bekleden we de hele trap of alleen de treden.</p>
+        </details>
+        <details name="faq">
+          <summary>Kan ik bij jullie langskomen?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p>Wij zijn uitsluitend op afspraak geopend. Bel ons op werkdagen tussen 09:00 en 17:00 uur, of vul het formulier in.</p>
+        </details>
       </div>
     </section>
 
-    <!-- 05 CONTACT: alle contactgegevens en het formulier op één plek, in het afgeronde kader van de hero -->
+    <!-- CONTACT: groene band; links kop en gegevens onder elkaar, rechts het formulier -->
     <section class="band" id="start" aria-labelledby="start-titel">
-      <div class="sec-head" data-reveal>
-        <div>
-          <p class="label"><span>05</span>Contact</p>
-          <h2 class="h2" id="start-titel">Start een project</h2>
-        </div>
+      <div class="contact-side" data-reveal>
+        <h2 class="h2" id="start-titel">Start een project</h2>
         <p class="sec-intro">Vertel kort wat je zoekt. Wij nemen contact met je op voor een afspraak.</p>
+        <dl class="contact-list">
+          <div>
+            <dt>Bellen</dt>
+            <dd><a href="tel:+31620667238">06 - 20667238</a><small>Werkdagen van 09:00 tot 17:00 uur</small></dd>
+          </div>
+          <div>
+            <dt>Mailen</dt>
+            <dd><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></dd>
+          </div>
+          <div>
+            <dt>Langskomen</dt>
+            <dd><address>Westeinde 94, 7671 CE Vriezenveen</address><small>Uitsluitend op afspraak geopend</small></dd>
+          </div>
+        </dl>
       </div>
-      <div class="split starter">
-        <div class="split-text" data-reveal>
-          <ul class="starter-contact">
-            <li><a href="tel:+31620667238">06 - 20667238</a><small>Werkdagen van 09:00 tot 17:00 uur</small></li>
-            <li><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
-            <li><address>Westeinde 94<br>7671 CE Vriezenveen</address><small>Uitsluitend op afspraak geopend</small></li>
-          </ul>
-        </div>
-        <form class="card starter-form" data-starter novalidate data-reveal style="--i:1">
-          <fieldset class="chips">
-            <legend>Waar gaat het om?</legend>
-            <div class="chip-row">
-                <label class="chip"><input type="checkbox" name="dienst" value="PVC"><span>PVC</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Laminaat"><span>Laminaat</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Vinyl"><span>Vinyl</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Tapijt"><span>Tapijt</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Egaliseren"><span>Egaliseren</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Trapbekleding"><span>Trapbekleding</span></label>
-                <label class="chip"><input type="checkbox" name="dienst" value="Raamdecoratie"><span>Raamdecoratie</span></label>
-            </div>
-          </fieldset>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-naam">Naam</label>
-              <input id="f-naam" name="naam" type="text" autocomplete="name" required aria-describedby="f-naam-fout">
-              <p class="field-error" id="f-naam-fout" role="alert"></p>
-            </div>
-            <div class="field">
-              <label for="f-telefoon">Telefoonnummer</label>
-              <input id="f-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-telefoon-fout">
-              <p class="field-error" id="f-telefoon-fout" role="alert"></p>
-            </div>
+      <form class="card starter-form" data-starter novalidate data-reveal style="--i:1">
+        <fieldset class="chips">
+          <legend>Waar gaat het om?</legend>
+          <div class="chip-row">
+              <label class="chip"><input type="checkbox" name="dienst" value="PVC"><span>PVC</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Laminaat"><span>Laminaat</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Vinyl"><span>Vinyl</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Tapijt"><span>Tapijt</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Egaliseren"><span>Egaliseren</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Trapbekleding"><span>Trapbekleding</span></label>
+              <label class="chip"><input type="checkbox" name="dienst" value="Raamdecoratie"><span>Raamdecoratie</span></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-naam">Naam</label>
+            <input id="f-naam" name="naam" type="text" autocomplete="name" required aria-describedby="f-naam-fout">
+            <p class="field-error" id="f-naam-fout" role="alert"></p>
           </div>
           <div class="field">
-            <label for="f-bericht">Bericht <span class="optional">(optioneel)</span></label>
-            <textarea id="f-bericht" name="bericht" rows="3" aria-describedby="f-bericht-hulp"></textarea>
-            <p class="field-help" id="f-bericht-hulp">Bijvoorbeeld de ruimte, het aantal vierkante meters of wanneer je wilt beginnen.</p>
+            <label for="f-telefoon">Telefoonnummer</label>
+            <input id="f-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-telefoon-fout">
+            <p class="field-error" id="f-telefoon-fout" role="alert"></p>
           </div>
-          <div class="starter-submit">
-            <button class="btn btn-solid" type="submit">Verstuur aanvraag <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
-            <p class="form-status" role="status"></p>
-          </div>
-          <a class="form-mailto" hidden></a>
-        </form>
-      </div>
+        </div>
+        <div class="field">
+          <label for="f-bericht">Bericht <span class="optional">(optioneel)</span></label>
+          <textarea id="f-bericht" name="bericht" rows="4" aria-describedby="f-bericht-hulp"></textarea>
+          <p class="field-help" id="f-bericht-hulp">Bijvoorbeeld de ruimte, het aantal vierkante meters of wanneer je wilt beginnen.</p>
+        </div>
+        <div class="starter-submit">
+          <button class="btn btn-solid" type="submit">Verstuur aanvraag <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+          <p class="form-status" role="status"></p>
+        </div>
+        <a class="form-mailto" hidden></a>
+      </form>
     </section>
   </main>
 
@@ -389,6 +333,6 @@
   </footer>
   </div>
 
-  <script src="assets/js/main.js?v=20261114o1" defer></script>
+  <script src="assets/js/main.js?v=20261114p1" defer></script>
 </body>
 </html>
