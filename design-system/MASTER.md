@@ -33,7 +33,7 @@ Eén familie: Onest (variabel, 300-600), het font van het Northwest-voorbeeld. G
 
 ## Vorm
 - Afgeronde hoeken in drie maten: `--r-lg` 18px (hero-kader, groene kaarten, merkenbalk, 404-vlak), `--r` 10px (kaarten, vragen, formulier), `--r-sm` 6px (knoppen, keuzevakjes, velden, foto in een kaart).
-- Zijmarge `--edge` (14-32px), ook op grote schermen; `.shell` stopt pas bij 2560px.
+- Zijmarge `--edge` (14-32px). `.shell` heeft `max-width: max(1520px, 62vw)` en staat in het midden (2026-12-11, klant: op laptops vol scherm zoals het is, op grotere monitoren een stuk minder breed en meebewegen). 1920 → 1520px, 2560 → ca. 1590px. Alle vloeiende maten (tekst, marges, ruimtes) gebruiken `var(--u)` in plaats van `vw`: 1% van de breedte van de inhoud, niet van het scherm. Op laptops is dat gelijk aan 1vw; op grote monitoren blijven tekst en ruimtes zo in verhouding met de smallere inhoud. Gebruik in nieuwe CSS dus `calc(N * var(--u))` en geen `vw`.
 - Ruimte tussen secties: `--sec` (64-128px), ook boven de footer.
 - Geen lijnen tussen secties; ritme komt van ruimte en van de afwisseling licht / wit / groen.
 - Kaart (`.tile`): wit, 10px binnenrand, foto met kleine radius, naam met pijl, één regel tekst. Zelfde vorm in de hero (`.hero-slide`) en bij de diensten. Hover: schaduw `--shade`, 2px omhoog, foto zoomt licht.
