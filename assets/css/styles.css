@@ -70,12 +70,12 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* De inhoud loopt bijna tot de rand; alleen op heel brede schermen stopt hij */
 /* Laptops (tot en met 1800px, ook een MacBook op 'meer ruimte') vullen het scherm.
-   Op grotere monitoren staat de inhoud in het midden: 62% van de schermbreedte, nooit smaller dan 1520px.
+   Op grotere monitoren staat de inhoud in het midden: 73% van de schermbreedte, nooit smaller dan 1640px.
    --u (1% van de inhoudsbreedte) gaat mee, zodat tekst en ruimtes in verhouding blijven. */
 .shell { position: relative; margin-inline: auto; }
 @media (min-width: 1801px) {
-  :root { --u: calc(max(1520px, 62vw) / 100); }
-  .shell { max-width: max(1520px, 62vw); }
+  :root { --u: calc(max(1640px, 73vw) / 100); }
+  .shell { max-width: max(1640px, 73vw); }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link {
