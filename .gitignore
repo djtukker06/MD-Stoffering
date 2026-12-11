@@ -8,3 +8,6 @@
 video/node_modules/
 video/out/
 onderzoek/screens/
+
+# Ruwe foto-selecties (groot, niet in git; webversies komen in assets/img)
+fotos-selectie/

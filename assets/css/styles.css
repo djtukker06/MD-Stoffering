@@ -121,6 +121,29 @@ button, input, textarea { font: inherit; color: inherit; }
 .nav ul a::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 8px; height: 1.5px; background: var(--frame); scale: 0 1; transform-origin: left; transition: scale .35s var(--ease); }
 .nav ul a:hover::after, .nav ul a[aria-current="true"]::after { scale: 1 1; }
 .nav .nav-cta { display: none; }
+/* Uitklapmenu onder Diensten: alle vloer- en dienstpagina's. Opent bij aanwijzen, bij focus of met het pijltje */
+.has-sub { position: relative; display: flex; align-items: center; }
+.sub-toggle {
+  display: grid; place-items: center; width: 26px; height: 44px; margin-left: -8px; padding: 0;
+  background: none; border: 0; color: inherit; font-size: 0.8125rem; cursor: pointer;
+}
+.sub-toggle i { transition: rotate .3s var(--ease); }
+.has-sub:hover .sub-toggle i, .has-sub.is-open .sub-toggle i { rotate: 180deg; }
+.subnav {
+  position: absolute; top: 100%; left: -4px; z-index: 5; min-width: 250px; padding: 8px;
+  background: var(--surface); border-radius: var(--r); box-shadow: var(--shade);
+  opacity: 0; visibility: hidden; translate: 0 6px;
+  transition: opacity .25s var(--ease), translate .25s var(--ease), visibility 0s linear .25s;
+}
+.subnav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; } /* brug, zodat het menu open blijft */
+.has-sub:hover .subnav, .has-sub:focus-within .subnav, .has-sub.is-open .subnav { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.nav .subnav ul { display: grid; gap: 0; }
+.nav .subnav a { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: var(--r-sm); font-size: 0.9375rem; }
+.nav .subnav a::after { display: none; }
+.nav .subnav a::before { content: ""; flex: none; width: 10px; height: 8.7px; background: var(--rule); clip-path: var(--hex); transition: background-color .25s var(--ease); }
+.nav .subnav a:hover, .nav .subnav a:focus-visible { background: var(--paper); color: var(--green); }
+.nav .subnav a:hover::before, .nav .subnav a[aria-current="page"]::before { background: var(--green); }
+.nav .subnav a[aria-current="page"] { color: var(--green); font-weight: 500; }
 .header-tel {
   display: inline-flex; align-items: center; min-height: 44px; padding-left: clamp(16px, 2vw, 32px); white-space: nowrap;
   border-left: 1px solid var(--rule); font-size: 0.9375rem; font-weight: 450; font-variant-numeric: tabular-nums;
@@ -142,7 +165,7 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: clamp(24px, 3.4vw, 64px);
   border-radius: var(--r-lg); background: var(--frame);
 }
-.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%; }
 /* Laag over de foto voor de witte tekst: een dunne, gelijke tint over de hele foto en een schaduw
    linksonder die in kleine stappen uitloopt, zodat je geen rand ziet waar de foto donkerder wordt */
 .hero-frame::before {
@@ -194,6 +217,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Diensten: witte kaarten, zelfde vorm als de kaart in de hero */
 .svc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.svc-progress { display: none; }
 .tile {
   display: grid; grid-template-rows: auto 1fr; gap: 14px; height: 100%; padding: 10px 10px 18px;
   background: var(--surface); border-radius: var(--r);
@@ -205,8 +229,15 @@ button, input, textarea { font: inherit; color: inherit; }
 .tile:hover .tile-title { color: var(--green); }
 .tile:hover .tile-title i { color: var(--green); translate: 2px -2px; }
 .tile-cta { /* laatste kaart: advies, naar het formulier */
+  position: relative; isolation: isolate; overflow: hidden;
   grid-template-rows: 1fr auto; align-content: space-between; padding: clamp(18px, 1.8vw, 28px); color: #fff; background: var(--frame);
 }
+/* Honingraat in de advieskaart: omlijnde zeshoeken die van rechts de kaart in komen, één in lime.
+   Bij aanwijzen lichten de andere een voor een op. */
+.tile-hexes { position: absolute; right: -10%; bottom: 13%; z-index: -1; width: 62%; height: auto; overflow: visible; }
+.tile-hexes polygon { fill: transparent; stroke: rgba(255, 255, 255, .2); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: fill .5s var(--ease), stroke .5s var(--ease); transition-delay: calc(var(--n) * 55ms); }
+.tile-hexes polygon:nth-child(2) { fill: var(--accent); stroke: var(--accent); }
+.tile-cta:hover .tile-hexes polygon:not(:nth-child(2)) { fill: rgba(167, 201, 87, .16); stroke: rgba(167, 201, 87, .55); }
 .tile-cta strong { font-weight: 400; font-size: clamp(1.35rem, 1.8vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 11em; }
 .tile-cta .tile-title, .tile-cta .tile-title i { color: #fff; }
 .tile-cta:hover .tile-title, .tile-cta:hover .tile-title i { color: var(--accent); translate: none; }
@@ -218,25 +249,24 @@ button, input, textarea { font: inherit; color: inherit; }
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   margin-inline: var(--edge); border-radius: var(--r-lg); background: var(--frame); color: #fff;
 }
-/* Visgraat als vloerlijn achter de tekst: het vak waar het om draait, heel zacht */
+/* Zeshoeken (de vorm uit het oude logo) achter de tekst, heel zacht */
 .about-card::after {
   content: ""; position: absolute; inset: 0 0 0 50%; z-index: -1; pointer-events: none;
-  background: url("../img/patroon-visgraat.svg") 0 0 / 900px auto; opacity: .06;
+  background: url("../img/patroon-zeshoek.svg") 0 0 / 1000px auto; opacity: .07;
 }
+/* De foto is breed: links uitgelijnd, zodat de hele bus met het logo in beeld blijft */
 .about-photo { position: relative; min-height: clamp(420px, 38vw, 680px); }
-.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; }
+.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 60%; }
 .about-body { display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 2vw, 28px); padding: var(--pad); }
 .about-title { font-size: clamp(1.9rem, 3.2vw, 3.9rem); line-height: 1.04; max-width: 13em; }
 .about-title em { font-style: normal; color: var(--accent); }
 .about-lead { max-width: 46ch; color: var(--on-frame); font-size: clamp(1.02rem, 1.15vw, 1.15rem); line-height: 1.6; }
-.about-points { display: grid; border-top: 1px solid var(--rule-light); max-width: 34rem; }
+.about-points { display: grid; gap: 4px; max-width: 34rem; }
 .about-points li {
   display: grid; grid-template-columns: 22px 1fr; align-items: center; gap: 12px;
-  padding-block: 12px; border-bottom: 1px solid var(--rule-light); font-weight: 450;
+  padding-block: 8px; font-weight: 450;
 }
 .about-points li::before { content: ""; width: 12px; height: 7px; margin: -4px 0 0 4px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); rotate: -45deg; }
-.about-address { display: flex; flex-wrap: wrap; gap: 4px 12px; color: rgba(255, 255, 255, .6); font-size: 0.875rem; }
-.about-address span { color: var(--accent); }
 
 /* ---------- Merken: witte balk met een lopende band van logo's in kleur ---------- */
 .brands {
@@ -252,7 +282,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .marquee-track li:hover img { scale: 1.08; }
 @media (prefers-reduced-motion: no-preference) {
   .marquee.is-moving .marquee-track { animation: marquee 32s linear infinite; }
-  .marquee.is-moving:hover .marquee-track { animation-play-state: paused; }
 }
 /* Zonder beweging: de logo's in een rij die mag afbreken */
 .marquee:not(.is-moving) { -webkit-mask-image: none; mask-image: none; }
@@ -288,6 +317,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .contact-list { display: grid; margin-top: clamp(12px, 2vw, 32px); border-top: 1px solid var(--rule-light); }
 .contact-list > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 16px; padding-block: 16px; border-bottom: 1px solid var(--rule-light); }
 .contact-list dt { color: rgba(255, 255, 255, .6); font-size: 0.9375rem; padding-top: 4px; }
+.contact-list dt i { display: none; }
 .contact-list dd { display: grid; justify-items: start; gap: 2px; }
 .contact-list a, .contact-list address { font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.3; letter-spacing: -0.01em; color: #fff; }
 .contact-list a { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat; transition: background-size .35s var(--ease); }
@@ -343,11 +373,24 @@ button, input, textarea { font: inherit; color: inherit; }
 .footer-title { margin: 0 0 10px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .site-footer ul { display: grid; gap: 4px; color: var(--muted); }
 .site-footer .footer-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: clamp(20px, 2.4vw, 32px); }
+.footer-legal { margin-top: 6px; font-size: 0.875rem; color: var(--muted); }
+.footer-legal a { display: inline-flex; align-items: center; min-height: 32px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 6px) / 100% 1px no-repeat; transition: color .2s var(--ease); }
 .site-footer ul a { display: inline-flex; align-items: center; min-height: 32px; transition: color .2s var(--ease); }
 .site-footer a:hover { color: var(--ink); }
+/* Icoontjes bij Facebook en WhatsApp altijd; bij de contactregels alleen op mobiel */
+.site-footer .footer-contact i { display: none; }
+.footer-social a { gap: 10px; }
+.footer-social i { flex: none; font-size: 1.2rem; color: var(--green); }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px; margin-top: clamp(40px, 5vw, 72px); padding-top: 14px; border-top: 1px solid var(--rule); color: var(--frame); font-size: 0.875rem; font-weight: 450; }
-.footer-bottom div { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-.footer-bottom a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.footer-bottom p { display: flex; align-items: center; min-height: 44px; }
+.footer-bottom .credit { color: var(--muted); }
+/* Studio Levant: lime, met een lijntje dat bij aanwijzen van links naar rechts onder de naam schuift */
+.footer-bottom .credit a {
+  margin-left: .3em; padding-block: 2px; color: var(--accent); font-weight: 500;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .35s var(--ease);
+}
+.footer-bottom .credit a:hover, .footer-bottom .credit a:focus-visible { color: var(--accent); background-size: 100% 1.5px; }
 .wordmark { display: flex; align-items: baseline; gap: clamp(8px, 1.6vw, 40px); margin-top: clamp(20px, 3vw, 44px); color: var(--frame); }
 .wordmark img { flex: none; width: auto; height: clamp(26px, 9.4cqw, 234px); }
 .wordmark span { font-weight: 500; text-transform: uppercase; font-size: clamp(2.2rem, 13.6cqw, 21.2rem); line-height: .74; letter-spacing: -0.03em; white-space: nowrap; font-variant-ligatures: none; }
@@ -356,6 +399,81 @@ button, input, textarea { font: inherit; color: inherit; }
 .nf-panel { justify-content: flex-start; }
 .nf-panel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/patroon-visgraat.svg") 50% 50% / 1100px auto; opacity: .12; }
 .nf-panel .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(4px, .6vw, 10px); }
+
+/* ---------- Vloerpagina's: hero met voordelenkaart, groene kaart met zeshoeken, andere vloeren ---------- */
+/* De zeshoek met platte boven- en onderkant, zoals in het oude logo */
+:root { --hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); }
+.hero-page { position: relative; --card-w: clamp(250px, 21vw, 330px); --frame-pad: clamp(24px, 3.4vw, 64px); }
+.hero-page .hero-frame { height: calc(84svh - var(--header-h)); min-height: 500px; max-height: 960px; }
+.hero-page .hero-copy { max-width: min(60rem, calc(100% - var(--card-w) - 40px)); }
+.hero-page .hero-photo { object-position: var(--pos, 50% 50%); }
+
+/* Witte kaart rechtsonder in de hero: vijf voordelen met een groen zeshoekje */
+.floor-card {
+  position: absolute; right: calc(var(--edge) + var(--frame-pad)); bottom: var(--frame-pad); z-index: 2;
+  width: var(--card-w); padding: 20px 22px 12px; background: var(--surface); color: var(--ink); border-radius: var(--r); box-shadow: var(--shade);
+}
+.floor-card-title { font-weight: 500; font-size: 1.0625rem; letter-spacing: -0.005em; margin-bottom: 6px; }
+.floor-points li { display: flex; align-items: center; gap: 12px; padding-block: 10px; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.35; }
+.floor-points li::before { content: ""; flex: none; width: 15px; height: 13px; background: var(--green); clip-path: var(--hex); }
+
+/* Groene kaart: zeshoekpatroon op de achtergrond, links de vraag, rechts drie foto's als zeshoeken in een honingraat */
+.floor-show {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 40px clamp(28px, 4vw, 96px);
+  margin: var(--sec) var(--edge) 0; padding: var(--pad); background: var(--frame); color: #fff; border-radius: var(--r-lg); --focus: #fff;
+}
+.floor-show::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("../img/patroon-zeshoek.svg") 0 0 / 1000px auto; opacity: .07;
+}
+.floor-show-text { display: grid; justify-items: start; gap: clamp(14px, 1.4vw, 20px); }
+.floor-show .h2 { max-width: 12em; }
+.floor-show .sec-intro { color: var(--on-frame); max-width: 40ch; }
+.floor-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(4px, .6vw, 10px); }
+/* Honingraat: twee zeshoeken boven elkaar, de derde half verschoven ernaast */
+.hexes { position: relative; width: 100%; max-width: 720px; justify-self: end; aspect-ratio: 1.75 / 1.732; }
+.hex { position: absolute; width: 57.143%; height: 50%; margin: 0; overflow: hidden; clip-path: var(--hex); scale: .96; background: rgba(255, 255, 255, .06); }
+.hex img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease); }
+.hex:hover img { scale: 1.05; }
+.hex-1 { left: 0; top: 0; }
+.hex-2 { left: 0; top: 50%; }
+.hex-3 { left: 42.857%; top: 25%; }
+.hex-mark { display: grid; place-items: center; background: rgba(255, 255, 255, .07); }
+.hex-mark img { width: 34%; height: auto; object-fit: contain; }
+
+/* Andere vloeren: klein, een rij witte kaartjes met een zeshoekje als foto */
+.others { display: grid; gap: clamp(16px, 1.6vw, 24px); padding-bottom: 0; } /* de footer brengt zelf de ruimte mee */
+.others-title { font-weight: 450; font-size: clamp(1.25rem, 1.5vw, 1.6rem); letter-spacing: -0.015em; }
+.others-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.other {
+  display: flex; align-items: center; gap: 16px; height: 100%; padding: 12px 18px 12px 14px;
+  background: var(--surface); border-radius: var(--r); transition: box-shadow .4s var(--ease), translate .4s var(--ease);
+}
+.other img { flex: none; width: clamp(68px, 5.6vw, 88px); aspect-ratio: 1 / .866; object-fit: cover; clip-path: var(--hex); }
+.other-body { flex: 1; display: grid; gap: 2px; }
+.other:hover { box-shadow: var(--shade); translate: 0 -2px; }
+.other:hover .tile-title, .other:hover .tile-title i { color: var(--green); }
+.other:hover .tile-title i { translate: 3px 0; }
+.nowrap { white-space: nowrap; }
+
+/* ---------- Laadscherm: kort het logo op bosgroen, daarna wordt het groene vlak het herokader ---------- */
+.loader { display: none; }
+.is-loading { overflow: hidden; }
+.is-loading .loader, .loader.is-leaving {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: var(--frame); color: #fff;
+}
+.loader-inner { position: relative; display: grid; place-items: center; }
+/* De zeshoek uit het oude logo tekent zich om het logo heen */
+.loader-hex { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 205%; max-width: none; height: auto; overflow: visible; }
+.loader-hex polygon { fill: none; stroke: rgba(255, 255, 255, .32); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: hex-draw .75s cubic-bezier(.65, 0, .35, 1) .05s forwards; }
+@keyframes hex-draw { to { stroke-dashoffset: 0; } }
+.loader-logo { width: clamp(104px, 9vw, 144px); height: auto; animation: loader-in .5s var(--ease) both; }
+@keyframes loader-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+/* Zolang het laadscherm staat, wachten de header en de hero met hun eigen beweging
+   (:root erbij, zodat de animation-shorthand onder Beweging dit niet terugzet) */
+:root.is-loading [data-in], :root.is-loading .site-header, :root.is-loading .hero-photo { animation-play-state: paused; }
 
 /* ---------- Beweging ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -384,6 +502,16 @@ button, input, textarea { font: inherit; color: inherit; }
   .nav ul a { display: flex; min-height: 58px; padding: 0; font-size: 1.25rem; font-weight: 400; }
   .nav ul a::after { display: none; }
   .nav .nav-cta { display: inline-flex; }
+  /* Mobiel: Diensten met een pijltje rechts; de pagina's klappen eronder open */
+  .has-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .sub-toggle { width: 52px; height: 58px; margin: 0 -10px 0 0; font-size: 1.1rem; }
+  .has-sub:hover .sub-toggle i { rotate: none; }
+  .has-sub.is-open .sub-toggle i { rotate: 180deg; }
+  .subnav { position: static; grid-column: 1 / -1; display: none; min-width: 0; padding: 0 0 12px; background: none; box-shadow: none; opacity: 1; visibility: visible; translate: none; }
+  .subnav::before { display: none; }
+  .has-sub.is-open .subnav { display: block; }
+  .nav .subnav li { border-bottom: 0; }
+  .nav .subnav a { min-height: 46px; padding: 0 4px; font-size: 1.0625rem; }
 }
 @media (max-width: 1023px) {
   .faq, .band { grid-template-columns: 1fr; }
@@ -392,31 +520,91 @@ button, input, textarea { font: inherit; color: inherit; }
   .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-lead { grid-column: 1 / -1; }
   .hero-card { width: clamp(220px, 28vw, 260px); }
+  .floor-show { grid-template-columns: 1fr; }
+  .hexes { justify-self: center; max-width: 560px; }
 }
 @media (max-width: 899px) {
   .about-card { grid-template-columns: 1fr; }
   .about-photo { min-height: 0; aspect-ratio: 16 / 10; }
+  .about-photo img { object-position: 4% 60%; }
   .about-card::after { inset: 0; }
   .brands { grid-template-columns: 1fr; }
+  .others-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 759px) {
   /* Kaart verdwijnt; de tekst krijgt de hele breedte onderin de foto */
   .hero-card { display: none; }
   .hero-frame { height: calc(100svh - var(--header-h) - var(--edge)); min-height: 520px; max-height: 820px; }
-  .hero-photo { object-position: 70% 50%; }
+  .hero-photo { object-position: 30% 60%; }
   /* Kop blijft op twee regels, ook op een smalle telefoon */
   .hero-title { font-size: clamp(1.9rem, 9.6vw, 2.6rem); }
+  /* Vloerpagina's op mobiel: de foto los en vierkant, zodat de vloer goed te zien is; de tekst eronder op de lichte achtergrond */
+  .hero-page .hero-frame { display: block; height: auto; min-height: 0; max-height: none; padding: 0; overflow: visible; background: none; border-radius: 0; }
+  .hero-page .hero-frame::before { display: none; }
+  .hero-page .hero-photo { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 1 / 1; border-radius: var(--r-lg); object-position: var(--pos-m, var(--pos)); }
+  .hero-page .hero-copy { max-width: none; gap: 12px; padding: 22px 2px 0; color: var(--ink); }
+  .hero-page .hero-title { font-size: 2.4rem; text-shadow: none; }
+  .hero-page .hero-lead { color: var(--muted); text-shadow: none; }
+  .hero-page .hero-copy .btn { width: 100%; justify-content: center; min-height: 54px; margin-top: 6px; }
+  .hero-page .floor-card { margin-top: 18px; }
+  /* Knoppen in de groene kaart: even breed, onder elkaar */
+  .floor-cta-actions { display: grid; grid-template-columns: 1fr; gap: 10px; justify-self: stretch; }
+  .floor-cta-actions .btn { justify-content: center; min-height: 54px; }
+  .floor-card { position: static; width: auto; margin-top: var(--gap); }
   .hero-frame::before { background: linear-gradient(to top, rgba(10, 18, 13, .7) 0%, rgba(10, 18, 13, .52) 22%, rgba(10, 18, 13, .3) 46%, rgba(10, 18, 13, .12) 68%, rgba(10, 18, 13, 0) 88%), rgba(10, 18, 13, .12); }
 }
 @media (max-width: 719px) {
   .header-tel { padding-left: 0; border-left: 0; font-size: 0.875rem; }
   .field-row { grid-template-columns: 1fr; }
-  .svc .tile-img { aspect-ratio: 1 / 1; }
-  .tile { padding: 8px 8px 14px; gap: 10px; }
-  .tile-title { font-size: 0.9375rem; }
-  .tile-text { font-size: 0.8125rem; }
-  .contact-list > div { grid-template-columns: 1fr; }
-  .contact-list dt { padding-top: 0; }
+  /* Diensten: één grote kaart tegelijk in een rij om opzij te vegen; de volgende kaart piept rechts in beeld */
+  .svc-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 10px;
+    margin-inline: calc(-1 * var(--edge)); padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .svc-grid::-webkit-scrollbar { display: none; }
+  .svc { scroll-snap-align: start; }
+  .svc .tile-img { aspect-ratio: 4 / 3; }
+  .tile-cta strong { font-size: 1.5rem; }
+  /* Dun lijntje onder de kaarten: hoe ver je bent in de rij */
+  .svc-progress { display: block; position: relative; height: 2px; margin: 14px auto 0; width: 38%; overflow: hidden; border-radius: 2px; background: var(--rule); }
+  .svc-progress span { position: absolute; inset: 0 auto 0 0; width: var(--w, 30%); translate: var(--x, 0) 0; border-radius: 2px; background: var(--frame); transition: translate .15s linear; }
+  /* Iets minder ruimte tussen secties op een telefoon */
+  :root { --sec: 52px; }
+  /* Footerlinks groot genoeg om op te tikken */
+  .site-footer ul a, .footer-legal a { min-height: 44px; }
+  .footer-legal a { background-position: 0 calc(100% - 12px); }
+  /* Contact: per regel een icoon in plaats van een label, zodat er minder tekst op elkaar staat */
+  .contact-list > div { grid-template-columns: 26px minmax(0, 1fr); gap: 0 14px; padding-block: 18px; }
+  .contact-list dt { padding-top: 3px; }
+  .contact-list dt i { display: block; font-size: 1.35rem; color: var(--accent); }
+  .contact-list dt span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .contact-list a, .contact-list address { font-size: 1.15rem; }
+  .contact-list small { margin-top: 2px; }
+  /* Keuzes in het formulier in twee nette kolommen */
+  .chip-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chip, .chip span { width: 100%; }
+  /* Over ons: alleen kop en de drie punten; de alinea staat op grotere schermen */
+  .about-lead { display: none; }
+  .about-body { gap: 22px; }
+  .about-points { gap: 8px; }
+  /* Footer: rustiger, kleinere tagline */
+  .footer-tagline { font-size: 1.45rem; }
+  /* Footer op mobiel: duidelijke blokken met een lijn ertussen */
+  .footer-top { grid-template-columns: 1fr; gap: 0; }
+  .footer-top > * { padding-block: 22px; border-top: 1px solid var(--line); }
+  .footer-top > .footer-lead { padding-top: 0; border-top: 0; }
+  .site-footer .footer-contact { gap: 0; margin-top: 18px; }
+  .site-footer .footer-contact li { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .site-footer .footer-contact a { gap: 12px; }
+  .site-footer .footer-contact i { display: block; flex: none; font-size: 1.2rem; color: var(--green); }
+  .footer-legal { margin-top: 4px; }
+  /* Diensten in twee kolommen, socials naast elkaar */
+  .footer-services ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+  .footer-social ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  .footer-bottom { margin-top: 0; padding-top: 16px; gap: 0; flex-direction: column; align-items: flex-start; }
+  .footer-bottom p { min-height: 32px; }
+  .others-list { grid-template-columns: 1fr; }
   .site-footer .footer-contact { flex-direction: column; }
   .band, .about-body { padding: 22px 18px; }
 }

@@ -12,11 +12,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261114s3">
-  <link rel="preload" as="image" href="assets/img/hero-woonkamer-2200.webp" imagesrcset="assets/img/hero-woonkamer-1100.webp 1100w, assets/img/hero-woonkamer-2200.webp 2200w" imagesizes="100vw">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261211j2">
+  <link rel="preload" as="image" href="assets/img/hero-castell-cashew-2200.webp" imagesrcset="assets/img/hero-castell-cashew-1100.webp 1100w, assets/img/hero-castell-cashew-2200.webp 2200w" imagesizes="100vw">
+  <script>
+    /* Laadscherm alleen bij het eerste bezoek in een sessie (of met ?intro), nooit bij 'minder beweging' */
+    (function (d) {
+      d.classList.add('js');
+      var seen = false;
+      try { seen = sessionStorage.getItem('md-intro') === '1'; } catch (e) {}
+      if (/[?&]intro\b/.test(location.search)) seen = false;
+      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('is-loading');
+      setTimeout(function () { d.classList.remove('is-loading'); }, 7000); /* vangnet als main.js niet laadt */
+    })(document.documentElement);
+  </script>
 </head>
 <body>
+  <!-- LAADSCHERM: kort het logo op bosgroen, in een zeshoek die zich tekent; daarna krimpt het groene vlak tot het herokader -->
+  <div class="loader" data-loader aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-hex" viewBox="-2 -2 204 177.2"><polygon points="50,0 150,0 200,86.6 150,173.2 50,173.2 0,86.6" pathLength="1"/></svg>
+      <img class="loader-logo" src="assets/img/logo-wit.svg" alt="" width="601" height="484">
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Ga naar de inhoud</a>
 
   <div class="shell">
@@ -28,12 +47,26 @@
     </a>
     <nav class="nav" id="hoofdmenu" aria-label="Hoofdmenu">
       <ul>
-          <li><a href="#diensten">Diensten</a></li>
+          <li class="has-sub">
+            <a href="#diensten">Diensten</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-diensten"><span class="sr-only">Alle diensten tonen</span><i class="ph ph-caret-down" aria-hidden="true"></i></button>
+            <div class="subnav" id="sub-diensten">
+              <ul>
+                <li><a href="/pvc-vloeren/">PVC-vloeren</a></li>
+                <li><a href="/laminaatvloeren/">Laminaat</a></li>
+                <li><a href="/vinylvloeren/">Vinyl</a></li>
+                <li><a href="/tapijt/">Tapijt</a></li>
+                <li><a href="/egaliseren/">Egaliseren</a></li>
+                <li><a href="/trapbekleding/">Trapbekleding</a></li>
+                <li><a href="/raamdecoratie/">Raamdecoratie</a></li>
+              </ul>
+            </div>
+          </li>
           <li><a href="#over">Over ons</a></li>
           <li><a href="#vragen">Vragen</a></li>
           <li><a href="#start">Contact</a></li>
       </ul>
-      <a class="btn btn-solid nav-cta" href="#start">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      <a class="btn btn-solid nav-cta" href="#start">Neem contact op <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
     </nav>
     <a class="header-tel" href="tel:+31620667238"><i class="ph ph-phone" aria-hidden="true"></i><span class="sr-only">Bel </span><span class="tel-num">06 - 20667238</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="hoofdmenu">
@@ -46,32 +79,32 @@
     <!-- HERO: een grote foto in een afgerond kader; kop en twee regels tekst linksonder, een wisselende materiaalkaart rechtsonder -->
     <section class="hero" id="top" aria-labelledby="hero-titel">
       <div class="hero-frame">
-        <img class="hero-photo" src="assets/img/hero-woonkamer-2200.webp"
-             srcset="assets/img/hero-woonkamer-1100.webp 1100w, assets/img/hero-woonkamer-2200.webp 2200w"
+        <img class="hero-photo" src="assets/img/hero-castell-cashew-2200.webp"
+             srcset="assets/img/hero-castell-cashew-1100.webp 1100w, assets/img/hero-castell-cashew-2200.webp 2200w"
              sizes="100vw"
-             alt="Woonkamer met een visgraatvloer, open haard en gele fauteuil" width="2200" height="1000" fetchpriority="high">
+             alt="Woonkamer met een lichte bank op een warme pvc-vloer in visgraat" width="2200" height="1461" fetchpriority="high">
         <div class="hero-copy">
-          <h1 class="hero-title" id="hero-titel" data-in style="--i:0">Samen maken we<br>jouw vloer af</h1>
+          <h1 class="hero-title" id="hero-titel" data-in style="--i:0">Jouw vloer,<br>ons vakwerk</h1>
           <p class="hero-lead" data-in style="--i:1">Wij leggen vloeren, bekleden trappen en leveren raamdecoratie. Uit Vriezenveen, op afspraak.</p>
-          <a class="btn btn-lime" href="#start" data-in style="--i:2">Start een project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-lime" href="#start" data-in style="--i:2">Neem contact op <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </div>
         <aside class="hero-card" aria-label="Uit ons aanbod" data-hero-card data-in style="--i:3">
           <div class="hero-slides">
-            <a class="hero-slide is-active" href="#dienst-pvc">
-              <span class="tile-img"><img src="assets/img/greep-pvc-600.webp" alt="Pvc in visgraatpatroon van dichtbij" width="600" height="540"></span>
+            <a class="hero-slide is-active" href="/pvc-vloeren/">
+              <span class="tile-img"><img src="assets/img/greep-pvc-600.webp" srcset="assets/img/greep-pvc-600.webp 600w, assets/img/greep-pvc-1000.webp 1000w" sizes="330px" alt="Pvc in visgraatpatroon van dichtbij" width="600" height="375"></span>
               <span class="tile-body">
                 <span class="tile-title">PVC in visgraat</span>
                 <span class="tile-text">Geschikt voor elke ruimte en voor vloerverwarming.</span>
               </span>
             </a>
-            <a class="hero-slide" href="#dienst-trap">
+            <a class="hero-slide" href="/trapbekleding/">
               <span class="tile-img"><img src="assets/img/greep-trap-600.webp" alt="Trap bekleed met pvc in houtlook" width="600" height="540" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Trapbekleding</span>
                 <span class="tile-text">Open en dichte trappen, met tapijt of pvc.</span>
               </span>
             </a>
-            <a class="hero-slide" href="#dienst-tapijt">
+            <a class="hero-slide" href="/tapijt/">
               <span class="tile-img"><img src="assets/img/greep-tapijt-600.webp" alt="Zacht beige tapijt met een gebreide poef" width="600" height="540" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Tapijt</span>
@@ -91,12 +124,12 @@
     <section class="sec" id="diensten" aria-labelledby="diensten-titel">
       <div class="sec-head sec-head-center" data-reveal>
         <h2 class="h2" id="diensten-titel">Van ondervloer tot raam</h2>
-        <p class="sec-intro">Kies een dienst. We zetten hem alvast in je aanvraag.</p>
+        <p class="sec-intro">Kies een vloer of dienst voor foto's en meer uitleg.</p>
       </div>
       <ul class="svc-grid">
           <li class="svc" id="dienst-pvc" data-reveal>
-            <a class="tile" href="#start" data-start="PVC">
-              <span class="tile-img"><img src="assets/img/dienst-pvc-800.webp" srcset="assets/img/dienst-pvc-480.webp 480w, assets/img/dienst-pvc-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Lichte pvc-vloer in houtlook onder een eettafel" width="800" height="1000" loading="lazy"></span>
+            <a class="tile" href="/pvc-vloeren/">
+              <span class="tile-img"><img src="assets/img/dienst-pvc-800.webp" srcset="assets/img/dienst-pvc-480.webp 480w, assets/img/dienst-pvc-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Lichte pvc-vloer in rechte planken in een woonkeuken" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">PVC-vloeren<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
                 <span class="tile-text">Geschikt voor elke ruimte, ook de badkamer, en voor vloerverwarming.</span>
@@ -104,8 +137,8 @@
             </a>
           </li>
           <li class="svc" id="dienst-laminaat" data-reveal style="--i:1">
-            <a class="tile" href="#start" data-start="Laminaat">
-              <span class="tile-img"><img src="assets/img/dienst-laminaat-800.webp" srcset="assets/img/dienst-laminaat-480.webp 480w, assets/img/dienst-laminaat-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Stoel van rotan en staal op een lichte laminaatvloer" width="800" height="1000" loading="lazy"></span>
+            <a class="tile" href="/laminaatvloeren/">
+              <span class="tile-img"><img src="assets/img/dienst-laminaat-800.webp" srcset="assets/img/dienst-laminaat-480.webp 480w, assets/img/dienst-laminaat-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Woonkamer met laminaat in verschillende houttinten" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Laminaat<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
                 <span class="tile-text">Natuurlijke houtlook met een goede verhouding tussen prijs en prestatie.</span>
@@ -113,7 +146,7 @@
             </a>
           </li>
           <li class="svc" id="dienst-vinyl" data-reveal style="--i:2">
-            <a class="tile" href="#start" data-start="Vinyl">
+            <a class="tile" href="/vinylvloeren/">
               <span class="tile-img"><img src="assets/img/dienst-vinyl-800.webp" srcset="assets/img/dienst-vinyl-480.webp 480w, assets/img/dienst-vinyl-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Woonkamer met een vinylvloer in visgraatpatroon" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Vinyl<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -122,7 +155,7 @@
             </a>
           </li>
           <li class="svc" id="dienst-tapijt" data-reveal style="--i:3">
-            <a class="tile" href="#start" data-start="Tapijt">
+            <a class="tile" href="/tapijt/">
               <span class="tile-img"><img src="assets/img/dienst-tapijt-800.webp" srcset="assets/img/dienst-tapijt-480.webp 480w, assets/img/dienst-tapijt-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Donkergrijs tapijt bij een glazen deur" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Tapijt<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -131,8 +164,8 @@
             </a>
           </li>
           <li class="svc" id="dienst-egaliseren" data-reveal>
-            <a class="tile" href="#start" data-start="Egaliseren">
-              <span class="tile-img"><img src="assets/img/dienst-egaliseren-800.webp" srcset="assets/img/dienst-egaliseren-480.webp 480w, assets/img/dienst-egaliseren-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Glanzende, net gegoten egalisatielaag" width="800" height="1000" loading="lazy"></span>
+            <a class="tile" href="/egaliseren/">
+              <span class="tile-img"><img src="assets/img/dienst-egaliseren-800.webp" srcset="assets/img/dienst-egaliseren-480.webp 480w, assets/img/dienst-egaliseren-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Emmer egalisatiemiddel op een vloer met vloerverwarming" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Egaliseren<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
                 <span class="tile-text">Een vlakke ondervloer, zodat je nieuwe vloer strak ligt.</span>
@@ -140,7 +173,7 @@
             </a>
           </li>
           <li class="svc" id="dienst-trap" data-reveal style="--i:1">
-            <a class="tile" href="#start" data-start="Trapbekleding">
+            <a class="tile" href="/trapbekleding/">
               <span class="tile-img"><img src="assets/img/dienst-trap-800.webp" srcset="assets/img/dienst-trap-480.webp 480w, assets/img/dienst-trap-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Trap bekleed met pvc in houtlook" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Trapbekleding<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -149,7 +182,7 @@
             </a>
           </li>
           <li class="svc" id="dienst-raamdecoratie" data-reveal style="--i:2">
-            <a class="tile" href="#start" data-start="Raamdecoratie">
+            <a class="tile" href="/raamdecoratie/">
               <span class="tile-img"><img src="assets/img/dienst-raamdecoratie-800.webp" srcset="assets/img/dienst-raamdecoratie-480.webp 480w, assets/img/dienst-raamdecoratie-800.webp 800w" sizes="(min-width: 1024px) 24vw, 48vw" alt="Witte kan voor een raam met houten jaloezieën" width="800" height="1000" loading="lazy"></span>
               <span class="tile-body">
                 <span class="tile-title">Raamdecoratie<i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
@@ -159,27 +192,28 @@
           </li>
           <li class="svc" data-reveal style="--i:3">
             <a class="tile tile-cta" href="#start">
+              <svg class="tile-hexes" viewBox="0 0 200 208" aria-hidden="true"><polygon points="77.0,104.0 58.5,136.0 21.5,136.0 3.0,104.0 21.5,72.0 58.5,72.0" style="--n:0"/><polygon points="137.0,69.3 118.5,101.3 81.5,101.3 63.0,69.3 81.5,37.3 118.5,37.3" style="--n:1"/><polygon points="137.0,138.6 118.5,170.6 81.5,170.6 63.0,138.6 81.5,106.6 118.5,106.6" style="--n:2"/><polygon points="197.0,34.6 178.5,66.6 141.5,66.6 123.0,34.6 141.5,2.6 178.5,2.6" style="--n:3"/><polygon points="197.0,104.0 178.5,136.0 141.5,136.0 123.0,104.0 141.5,72.0 178.5,72.0" style="--n:4"/><polygon points="197.0,173.2 178.5,205.2 141.5,205.2 123.0,173.2 141.5,141.2 178.5,141.2" style="--n:5"/></svg>
               <strong>Twijfel je nog? Je krijgt persoonlijk advies op maat.</strong>
-              <span class="tile-title">Start een project<i class="ph ph-arrow-down" aria-hidden="true"></i></span>
+              <span class="tile-title">Neem contact op<i class="ph ph-arrow-down" aria-hidden="true"></i></span>
             </a>
           </li>
       </ul>
+      <div class="svc-progress" aria-hidden="true"><span></span></div>
     </section>
 
     <!-- OVER ONS: donkergroene kaart met de bus en een kort verhaal; visgraat als vloerlijn achter de tekst -->
     <section class="about-card" id="over" aria-labelledby="over-titel">
       <figure class="about-photo" data-reveal>
-        <img src="assets/img/contact-bus-1200.webp" srcset="assets/img/contact-bus-800.webp 800w, assets/img/contact-bus-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" alt="De bedrijfsbus van MD Stoffering met het groene logo" width="1200" height="900" loading="lazy">
+        <img src="assets/img/over-bus-2000.webp" srcset="assets/img/over-bus-1000.webp 1000w, assets/img/over-bus-2000.webp 2000w" sizes="(min-width: 900px) 50vw, 100vw" alt="Grijze bedrijfsbus van MD Stoffering met belettering, naast een aanhanger en een pick-up" width="2000" height="849" loading="lazy">
       </figure>
       <div class="about-body" data-reveal style="--i:1">
-        <h2 class="about-title" id="over-titel">Je ziet ons vaker bij jou voor de deur <em>dan in de winkel</em></h2>
-        <p class="about-lead">Al jaren leggen we vloeren, bekleden we trappen en egaliseren we de ondervloer. Met raamdecoratie maken we het plaatje compleet. Aan het Westeinde kun je op afspraak langskomen. Daarna rijdt de bus naar jou.</p>
+        <h2 class="about-title" id="over-titel">Bij ons begint elke vloer met <em>persoonlijk contact</em></h2>
+        <p class="about-lead">Wij werken op afspraak. Zo hebben we tijd om naar je wensen te luisteren en met je mee te denken. Al jaren leggen we vloeren, bekleden we trappen en maken we het plaatje compleet met raamdecoratie.</p>
         <ul class="about-points">
           <li>Persoonlijk advies op maat</li>
-          <li>Ruime keuze aan vloeren en raamdecoratie</li>
-          <li>Samenwerking met veel topmerken</li>
+          <li>Je weet altijd waar je aan toe bent</li>
+          <li>Ruime keuze aan vloeren en topmerken</li>
         </ul>
-        <p class="about-address">Westeinde 94<span aria-hidden="true">/</span>Vriezenveen<span aria-hidden="true">/</span>uitsluitend op afspraak</p>
       </div>
     </section>
 
@@ -192,8 +226,9 @@
             <li><img src="assets/img/logos/Gelasta.jpg" alt="Gelasta" width="300" height="140" loading="lazy"></li>
             <li><img src="assets/img/logos/Gerflor.jpg" alt="Gerflor" width="300" height="140" loading="lazy"></li>
             <li><img src="assets/img/logos/Lifestyle-by-headlam.jpg" alt="Lifestyle by Headlam" width="300" height="140" loading="lazy"></li>
-            <li><img src="assets/img/logos/Tech-floor.jpg" alt="Tech-floor" width="300" height="140" loading="lazy"></li>
             <li><img src="assets/img/logos/TFD.jpg" alt="TFD, The Floor Department" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Castell.jpg" alt="Castell Luxury Flooring" width="300" height="140" loading="lazy"></li>
+            <li><img src="assets/img/logos/Tete.jpg" alt="Tété Total Flooring" width="300" height="140" loading="lazy"></li>
         </ul>
       </div>
     </section>
@@ -207,7 +242,7 @@
       <div class="faq-list" data-reveal style="--i:1">
         <details name="faq" open>
           <summary>Wanneer is egaliseren nodig?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <div class="faq-answer"><p>Dat hangt af van de ondervloer en van de vloer die erop komt. Bij een pvc-vloer is het vaak nodig: pvc is dun, dus je ziet oneffenheden terug. Ook na het aanleggen van vloerverwarming komt er vaak een egalisatielaag.</p></div>
+          <div class="faq-answer"><p>Dat hangt af van de ondervloer en van de vloer die erop komt. Bij een pvc-vloer is het vaak nodig: pvc is dun, dus je ziet oneffenheden terug. Ook na het aanleggen van vloerverwarming komt er vaak een egalisatielaag. <a class="link-inline" href="/egaliseren/">Meer over egaliseren</a></p></div>
         </details>
         <details name="faq">
           <summary>Hoe snel kan ik verder na het egaliseren?<i class="ph ph-plus" aria-hidden="true"></i></summary>
@@ -215,11 +250,11 @@
         </details>
         <details name="faq">
           <summary>Is pvc geschikt voor vloerverwarming en de badkamer?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <div class="faq-answer"><p>Ja. Pvc laat warmte goed door en past in elke ruimte in huis, ook in vochtige ruimtes zoals de badkamer.</p></div>
+          <div class="faq-answer"><p>Ja. Pvc laat warmte goed door en past in elke ruimte in huis, ook in vochtige ruimtes zoals de badkamer. <a class="link-inline" href="/pvc-vloeren/">Bekijk pvc-vloeren</a></p></div>
         </details>
         <details name="faq">
           <summary>Bekleden jullie een trap met tapijt of met pvc?<i class="ph ph-plus" aria-hidden="true"></i></summary>
-          <div class="faq-answer"><p>Allebei. Tapijt dempt geluid en voelt warm en zacht. Met pvc bekleden we de hele trap of alleen de treden.</p></div>
+          <div class="faq-answer"><p>Allebei. Tapijt dempt geluid en voelt warm en zacht. Met pvc bekleden we de hele trap of alleen de treden. <a class="link-inline" href="/trapbekleding/">Bekijk trapbekleding</a></p></div>
         </details>
         <details name="faq">
           <summary>Kan ik bij jullie langskomen?<i class="ph ph-plus" aria-hidden="true"></i></summary>
@@ -231,19 +266,19 @@
     <!-- CONTACT: groene band; links kop en gegevens onder elkaar, rechts het formulier -->
     <section class="band" id="start" aria-labelledby="start-titel">
       <div class="contact-side" data-reveal>
-        <h2 class="h2" id="start-titel">Start een project</h2>
+        <h2 class="h2" id="start-titel">Neem contact op</h2>
         <p class="sec-intro">Vertel kort wat je zoekt. Wij nemen contact met je op voor een afspraak.</p>
         <dl class="contact-list">
           <div>
-            <dt>Bellen</dt>
+            <dt><i class="ph ph-phone" aria-hidden="true"></i><span>Bellen</span></dt>
             <dd><a href="tel:+31620667238">06 - 20667238</a><small>Werkdagen van 09:00 tot 17:00 uur</small></dd>
           </div>
           <div>
-            <dt>Mailen</dt>
+            <dt><i class="ph ph-envelope-simple" aria-hidden="true"></i><span>Mailen</span></dt>
             <dd><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></dd>
           </div>
           <div>
-            <dt>Langskomen</dt>
+            <dt><i class="ph ph-map-pin" aria-hidden="true"></i><span>Langskomen</span></dt>
             <dd><address>Westeinde 94, 7671 CE Vriezenveen</address><small>Uitsluitend op afspraak geopend</small></dd>
           </div>
         </dl>
@@ -287,43 +322,41 @@
     </section>
   </main>
 
-  <!-- FOOTER: tagline met contactregel, diensten, socials en groot woordmerk -->
+  <!-- FOOTER: tagline met contactregel, diensten, Facebook en WhatsApp, en groot woordmerk -->
   <footer class="site-footer" id="contact">
     <div class="footer-top">
       <div class="footer-lead">
         <p class="footer-tagline">Vloeren, trappen en raamdecoratie uit Vriezenveen.</p>
         <ul class="footer-contact">
-          <li><a href="tel:+31620667238">06 - 20667238</a></li>
-          <li><a href="mailto:info@mdstoffering.nl">info@mdstoffering.nl</a></li>
-          <li>Westeinde 94, Vriezenveen</li>
+          <li><a href="tel:+31620667238"><i class="ph ph-phone" aria-hidden="true"></i>06 - 20667238</a></li>
+          <li><a href="mailto:info@mdstoffering.nl"><i class="ph ph-envelope-simple" aria-hidden="true"></i>info@mdstoffering.nl</a></li>
+          <li><i class="ph ph-map-pin" aria-hidden="true"></i>Westeinde 94, Vriezenveen</li>
         </ul>
+        <p class="footer-legal"><a href="https://www.mdstoffering.nl/wp-content/uploads/2023/01/Algemene-Voorwaarden.pdf">Algemene voorwaarden</a></p>
       </div>
-      <nav aria-label="Diensten">
+      <nav class="footer-services" aria-label="Diensten">
         <h2 class="footer-title">Diensten</h2>
         <ul>
-            <li><a href="#dienst-pvc">PVC-vloeren</a></li>
-            <li><a href="#dienst-laminaat">Laminaat</a></li>
-            <li><a href="#dienst-vinyl">Vinyl</a></li>
-            <li><a href="#dienst-tapijt">Tapijt</a></li>
-            <li><a href="#dienst-egaliseren">Egaliseren</a></li>
-            <li><a href="#dienst-trap">Trapbekleding</a></li>
-            <li><a href="#dienst-raamdecoratie">Raamdecoratie</a></li>
+            <li><a href="/pvc-vloeren/">PVC-vloeren</a></li>
+            <li><a href="/laminaatvloeren/">Laminaat</a></li>
+            <li><a href="/vinylvloeren/">Vinyl</a></li>
+            <li><a href="/tapijt/">Tapijt</a></li>
+            <li><a href="/egaliseren/">Egaliseren</a></li>
+            <li><a href="/trapbekleding/">Trapbekleding</a></li>
+            <li><a href="/raamdecoratie/">Raamdecoratie</a></li>
         </ul>
       </nav>
-      <div>
-        <h2 class="footer-title">Volg ons</h2>
+      <div class="footer-social">
+        <h2 class="footer-title">Volg of app ons</h2>
         <ul>
-          <li><a href="https://www.facebook.com/MDStoffering" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.instagram.com/mdstoffering/" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/MDStoffering" rel="noopener"><i class="ph ph-facebook-logo" aria-hidden="true"></i>Facebook</a></li>
+          <li><a href="https://wa.me/31620667238" rel="noopener"><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 MD Stoffering</p>
-      <div>
-        <a href="https://www.mdstoffering.nl/wp-content/uploads/2023/01/Algemene-Voorwaarden.pdf">Algemene voorwaarden</a>
-        <a class="to-top" href="#top">Naar boven <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
-      </div>
+      <p class="credit">Website door: <a href="https://studio-levant.nl" target="_blank" rel="noopener">Studio Levant</a></p>
     </div>
     <div class="wordmark" aria-hidden="true">
       <img src="assets/img/logo-md.svg" alt="" width="598" height="402" loading="lazy">
@@ -332,6 +365,6 @@
   </footer>
   </div>
 
-  <script src="assets/js/main.js?v=20261114s3" defer></script>
+  <script src="assets/js/main.js?v=20261211j2" defer></script>
 </body>
 </html>

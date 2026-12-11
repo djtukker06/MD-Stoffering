@@ -1,6 +1,48 @@
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Laadscherm: kort het logo, tot het font en de herofoto binnen zijn (minstens 0,5 s, hoogstens 3 s).
+     Daarna verdwijnt het logo, krimpt het groene vlak tot het herokader en lost het op in de foto. */
+  const root = document.documentElement;
+  const loader = document.querySelector('[data-loader]');
+  if (loader && root.classList.contains('is-loading')) {
+    const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+    const photo = document.querySelector('.hero-photo');
+    const photoReady = !photo ? Promise.resolve() : new Promise((done) => {
+      const decode = () => (photo.decode ? photo.decode().catch(() => {}) : Promise.resolve()).then(done);
+      if (photo.complete) decode();
+      else { photo.addEventListener('load', decode, { once: true }); photo.addEventListener('error', done, { once: true }); }
+    });
+
+    const leave = () => {
+      try { sessionStorage.setItem('md-intro', '1'); } catch (e) { /* privévenster */ }
+      loader.classList.add('is-leaving');
+      const done = () => { root.classList.remove('is-loading'); };
+      const fadeOut = () => {
+        done();
+        loader.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, easing: 'ease-out', fill: 'forwards' })
+          .finished.then(() => loader.remove());
+      };
+      loader.querySelector('.loader-inner').animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-14px)' }],
+        { duration: 280, easing: ease, fill: 'forwards' });
+
+      // Krimpen naar het herokader, als dat bovenaan in beeld staat (niet bij een link naar een sectie)
+      const frame = document.querySelector('.hero-frame');
+      const r = frame && frame.getBoundingClientRect();
+      if (!r || r.top < 0 || r.top > loader.clientHeight * 0.4) { setTimeout(fadeOut, 120); return; }
+      const radius = getComputedStyle(frame).borderTopLeftRadius;
+      const to = `inset(${r.top}px ${loader.clientWidth - r.right}px ${Math.max(0, loader.clientHeight - r.bottom)}px ${r.left}px round ${radius})`;
+      loader.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: to }],
+        { duration: 620, delay: 90, easing: 'cubic-bezier(0.76, 0, 0.24, 1)', fill: 'forwards' })
+        .finished.then(fadeOut);
+    };
+
+    Promise.race([Promise.all([fonts, photoReady, wait(500)]), wait(3000)]).then(leave);
+  }
+
   /* Mobiel menu: paneel met de links onder de header */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('hoofdmenu');
@@ -18,6 +60,37 @@
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); btn.focus(); }
     });
     window.matchMedia('(min-width: 1140px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  /* Uitklapmenu Diensten: het pijltje opent en sluit (aanraakschermen, toetsenbord en het mobiele menu) */
+  document.querySelectorAll('.has-sub').forEach((item) => {
+    const toggle = item.querySelector('.sub-toggle');
+    if (!toggle) return;
+    const setSub = (open) => { item.classList.toggle('is-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', (e) => { e.stopPropagation(); setSub(!item.classList.contains('is-open')); });
+    document.addEventListener('click', (e) => { if (!item.contains(e.target)) setSub(false); });
+    item.addEventListener('keydown', (e) => { if (e.key === 'Escape' && item.classList.contains('is-open')) { setSub(false); toggle.focus(); } });
+  });
+
+  /* Vragen: op een telefoon staan alle antwoorden eerst dicht, dan zie je in één oogopslag alle vragen */
+  if (window.matchMedia('(max-width: 719px)').matches) {
+    document.querySelectorAll('.faq-list details[open]').forEach((d) => { d.open = false; });
+  }
+
+  /* Diensten op mobiel: het lijntje onder de veegrij volgt waar je bent */
+  const svcGrid = document.querySelector('.svc-grid');
+  const svcBar = document.querySelector('.svc-progress span');
+  if (svcGrid && svcBar) {
+    const update = () => {
+      const max = svcGrid.scrollWidth - svcGrid.clientWidth;
+      const part = svcGrid.clientWidth / svcGrid.scrollWidth;
+      svcBar.style.setProperty('--w', (part * 100).toFixed(1) + '%');
+      const p = max > 0 ? svcGrid.scrollLeft / max : 0;
+      svcBar.style.setProperty('--x', ((1 / part - 1) * p * 100).toFixed(1) + '%');
+    };
+    svcGrid.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 
   /* Sticky header: klasse is-scrolled zodra je scrolt (sentinel, geen scroll-listener) */
@@ -121,13 +194,17 @@
     });
   }
 
-  /* Start een project: knoppen met data-start vinken de juiste dienst alvast aan */
+  /* Neem contact op: knoppen met data-start vinken de juiste dienst alvast aan */
   const starter = document.querySelector('[data-starter]');
   if (starter) {
     document.querySelectorAll('[data-start]').forEach((a) => a.addEventListener('click', () => {
       const box = [...starter.elements.dienst].find((i) => i.value === a.dataset.start);
       if (box) box.checked = true;
     }));
+    // Vanaf een vloerpagina: /?dienst=PVC#start vinkt die vloer alvast aan
+    const pre = new URLSearchParams(location.search).get('dienst');
+    const preBox = pre && [...starter.elements.dienst].find((i) => i.value === pre);
+    if (preBox) preBox.checked = true;
 
     const status = starter.querySelector('.form-status');
     const rules = {
